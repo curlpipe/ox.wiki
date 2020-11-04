@@ -3,6 +3,7 @@
 This will go over several default key bindings including how to move around a file, save a file, open a file, create a new file, move tabs, quit the editor, search and replace text, undo and redo changes. It also covers the bars and the meaning of the text within them.
 
 Ox is controlled entirely by key bindings as of 0.2.6 (There are plans to add mouse cursor support very soon)
+You can use the keys <kbd>Backspace</kbd> and <kbd>Return</kbd> / <kbd>Enter</kbd> as well as all the characters on your keyboard to edit files! You may also use the arrow keys to navigate around the document. <kbd>Home</kbd> Will take you to the start of the current line and <kbd>End</kbd> Will take you to the end of the current line. <kbd>PageUp</kbd> Will also take you to the top of the part of the document that is in view and <kbd>PageDown</kbd> Will take you to the end.
 
 Here is a list of all the default key bindings and what they do:
 
