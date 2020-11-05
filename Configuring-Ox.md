@@ -2,6 +2,8 @@
 
 This will go over how to customize and tweak Ox to make it your own. It'll teach you how to make your own syntax highlighting rules, change colours in the editor, and what each item in the configuration is.
 
+Ox uses the [RON](https://github.com/ron-rs/ron) configuration format. You can learn it by clicking it. It is quite easy to learn and allows a greater level of control for configuration.
+
 Before continuing, this is a part of the editor that will change very very frequently with versions 0.\*.\* and when updating, you may need to check this section for changes to how the configuration file is structured.
 
 ## Setting up a configuration file
