@@ -56,7 +56,7 @@ You can type Oxa commands straight into the editor by simply using the default k
 
 To execute multiple Oxa commands one after the other, you can seperate them by using the `|` character. E.g. `goto|put This is the start!` To move to the origin of the document and type "This is the start!".
 
-If you want to execute the same command twice e.g. inserting the text "Hello" 3 times to insert "HelloHelloHello", you can add a number to the start of an Oxa command like so: `3 put Hello`. The number at the start will execute `put Hello` 3 times. Do not put a number here that is too large or there is a potential that Ox will not be able to handle it. I have not imposed a limit because it is entirely up to the user how many times they wish to run a command.
+If you want to execute the same command more than once e.g. inserting the text "Hello" 3 times to insert "HelloHelloHello", you can add a number to the start of an Oxa command like so: `3 put Hello`. The number at the start will execute `put Hello` 3 times. Do not put a number here that is too large or there is a potential that Ox will not be able to handle it. I have not imposed a limit because it is entirely up to the user how many times they wish to run a command.
 
 ## Writing macros
 You can write macros to carry out tasks on specific key bindings in your configuration file, this will help to carry out tasks that are not implemented in Ox. They are similar to plug ins for your editor but are less advanced. There are some example macros in the default configuration file.
