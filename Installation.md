@@ -33,9 +33,12 @@ makepkg -si
 There is no deb file for Ox just yet, for now you can follow the instructions in the `Compile from Source` section below.
 If you really feel the need for a deb package, you can raise an issue at https://github.com/curlpipe/ox/issues/
 
-### Fedora
-There is no rpm file for Ox just yet, for now you can follow the instructions in the `Compile from Source` section below.
-If you really feel the need for a rpm package, you can raise an issue at https://github.com/curlpipe/ox/issues/
+### Fedora / CentOS
+You can install Ox using the commands:
+```
+sudo dnf copr enable atim/ox -y
+sudo dnf install ox
+```
 
 # Windows
 Ox doesn't have a native Windows package yet, however work is being done to get to this point. 
