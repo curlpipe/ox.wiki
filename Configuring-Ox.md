@@ -37,8 +37,43 @@ If your configuration file has missing fields or has invalid syntax, you will se
         line_number_padding_left:  1, // Line number padding on the left
         tab_width:                 4, // The amount of spaces for a tab
         undo_period:               5, // Seconds of inactivity for undo
+        // Values:
+        // %f - File name
+        // %F - File name with full path
+        // %I - Language specific icon with leading space
+        // %i - Language specific icon
+        // %n - Language name
+        // %l - Current line number in the document
+        // %L - Total number of lines in the document
+        // %x - X position of the cursor
+        // %y - Y position of the cursor
+        // %v - Version of the editor (e.g. 0.2.6)
+        // %d - Dirty file indicator text
+        // %D - Dirty file indicator icon
+        status_left:  " %f%d %D │ %n %i", // Left part of status line
+        status_right: "並 %l / %L │ 﫦(%x, %y) ", // Right part of status line
+        tab: "%I%f%d", // Tab formatting
     ),
-
+    // Custom defined macros
+    macros: {
+        // Macro to move a line up
+        "move line up": [
+            "store line 1", // Store current line in bank #1
+            "delete 0",     // Delete current line
+            "move 1 up",    // Move cursor up by 1
+            "line above",   // Insert an empty line above
+            "move 1 up",    // Move cursor up to the empty line
+            "load line 1",  // Load line in bank #1 over the empty line
+        ],
+        // Macro to move a line down
+        "move line down": [
+            "store line 1", // Store the current line in bank #1
+            "delete 0",     // Delete the current line
+            "line below",   // Create an empty line below
+            "move 1 down",  // Move cursor down to empty line
+            "load line 1",  // Overwrite empty line with line in bank #1
+        ],
+    },
     // RGB values for the colours of Ox
     theme: Theme(
         editor_bg:        (41, 41, 61), // The main background color
@@ -46,27 +81,64 @@ If your configuration file has missing fields or has invalid syntax, you will se
         status_bg:        (59, 59, 84), // The background color of the status line
         status_fg:        (35, 240, 144), // The text color of the status line
         line_number_fg:   (65, 65, 98), // The text color of the line numbers
-        active_tab_fg:    (255, 255, 255),
-        active_tab_bg:    (41, 41, 61),
-        inactive_tab_fg:  (255, 255, 255),
-        inactive_tab_bg:  (59, 59, 84),
+        active_tab_fg:    (255, 255, 255), // The text color of the active tab
+        active_tab_bg:    (41, 41, 61), //  The background color of the active tab
+        inactive_tab_fg:  (255, 255, 255), // The text color of the inactive tab(s)
+        inactive_tab_bg:  (59, 59, 84), // The text color of the inactive tab(s)
+        default_theme:    "default", // The default syntax highlights to use
     ),
     // Colours for the syntax highlighting
     highlights: {
-        "comments":   (113, 113, 169),
-        "keywords":   (134, 76, 232),
-        "references": (134, 76, 232),
-        "strings":    (39, 222, 145),
-        "characters": (40, 198, 232),
-        "digits":     (40, 198, 232),
-        "booleans":   (86, 217, 178),
-        "functions":  (47, 141, 252),
-        "structs":    (47, 141, 252),
-        "macros":     (223, 52, 249),
-        "attributes": (40, 198, 232),
-        "headers":    (47, 141, 252),
-        "symbols":    (47, 141, 252),
-        "global":     (86, 217, 178),
+        "default": {
+            "comments":   (113, 113, 169),
+            "keywords":   (134, 76, 232),
+            "references": (134, 76, 232),
+            "strings":    (39, 222, 145),
+            "characters": (40, 198, 232),
+            "digits":     (40, 198, 232),
+            "booleans":   (86, 217, 178),
+            "functions":  (47, 141, 252),
+            "structs":    (47, 141, 252),
+            "macros":     (223, 52, 249),
+            "attributes": (40, 198, 232),
+            "headers":    (47, 141, 252),
+            "symbols":    (47, 141, 252),
+            "global":     (86, 217, 178),
+        },
+        "alternative": {
+            "comments":   (113, 113, 169),
+            "keywords":   (64, 86, 244),
+            "references": (64, 86, 244),
+            "strings":    (76, 224, 179),
+            "characters": (110, 94, 206),
+            "digits":     (4, 95, 204),
+            "booleans":   (76, 224, 179),
+            "functions":  (4, 95, 204),
+            "structs":    (4, 95, 204),
+            "macros":     (110, 94, 206),
+            "attributes": (4, 95, 204),
+            "headers":    (141, 129, 217),
+            "symbols":    (249, 233, 0),
+            "global":     (76, 224, 179),
+        },
+    },
+    // Key bindings
+    keys: {
+        // Keybinding: [Oxa commands]
+        Ctrl('q'): ["quit"], // Quit current document
+        Ctrl('s'): ["save"], // Save current document
+        Ctrl('w'): ["save ?"], // Save current document as
+        Ctrl('p'): ["save *"], // Save all open documents
+        Ctrl('n'): ["new"], // Create new document
+        Ctrl('o'): ["open"], // Open document
+        Ctrl('d'): ["prev"], // Move to previous tab
+        Ctrl('h'): ["next"], // Move to next tab
+        Ctrl('z'): ["undo"], // Undo last edit
+        Ctrl('y'): ["redo"], // Redo last edit
+        Ctrl('f'): ["search"], // Trigger search command
+        Ctrl('r'): ["replace"], // Trigger replace command
+        Ctrl('a'): ["replace *"], // Trigger replace all command
+        Alt('a'):  ["cmd"], // Open the command line
     },
     // Language specific settings
     languages: [
@@ -146,6 +218,27 @@ If your configuration file has missing fields or has invalid syntax, you will se
 | line_number_padding_left  | This changes the amount of padding, measured in space characters (" "), to the left of the line numbers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 1             |   ![](https://i.postimg.cc/Y9BxYF4b/image.png)    |
 | tab_width                 | This changes the amount of spaces within a tab.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 4             |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
 | undo_period               | This is the amount of time in seconds for the changes in the current patch to be commited. Editor events are grouped by patches. For example if you type "Hello World" in to the editor you could split it up into 2 patches, one inserts "Hello " and the other inserts "World". This is so that when you initiate an undo, it removes words instead of having to spam the undo key binding to remove individual characters. There are several circumstances where Ox will commit a patch and start a new one, one of them is when you have stopped typing for the number of seconds defined here, perhaps for a break or for thought. Ox will automatically save the changes and put them onto the undo stack in case you need to go back. | 5             |   ![](https://i.postimg.cc/bYWwTRYy/image.png)    |
+| status_left  | This is where the format of the left part of the status line is held, you can see the default configration file to learn how this is formatted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |  %f%d %D │ %n %i        |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
+| status_right | This is where the format of the right part of the status line is held, you can see the default configration file to learn how this is formatted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 並 %l / %L │ 﫦(%x, %y) |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
+| tab          | This is where the format of the tab line is held, you can see the default configuration file to learn how this is formatted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | %I%f%d        |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
+
+### Macros
+This is where the macros are stored. Macros are a group of Oxa commands that tell the editor to do an action. Ox comes with several fundamental built-in macros that you can utilise and combine to create more complicated and specific purpose editing functions. An example could be writing a macro to move the line that the cursor is in up or down.
+
+Here is an example of a macro that can do that:
+```rust
+"move line up": [
+    "store line 1", // Store current line in bank #1
+    "delete 0",     // Delete current line
+    "move 1 up",    // Move cursor up by 1
+    "line above",   // Insert an empty line above
+    "move 1 up",    // Move cursor up to the empty line
+    "load line 1",  // Load line in bank #1 over the empty line
+],
+```
+Here, we move the line upwards through the rest of the lines. Typing "move line up" into the command mode or binding it to a key and pressing that key binding will trigger the commands within this macro. The beauty of macros are that you can stack them on top of each other and use your macros to build other bigger more complicated macros.
+
+You can learn how to use Oxa by taking a look at the Oxa section of the wiki.
 
 ### Theme
 This contains the colours for the parts of the editor such as the background colours. Note that the syntax highlighting colours are not defined here.
@@ -161,6 +254,21 @@ This contains the colours for the parts of the editor such as the background col
 | active_tab_bg   | The RGB Value for the background of the active tab          | (41, 41, 61)    |   ![](https://i.postimg.cc/7hbySnWC/image.png)    |
 | inactive_tab_bg | The RGB Value for the background of the inactive tabs       | (59, 59, 84)    |    ![](https://i.postimg.cc/44FGsjYp/image.png])   |
 | inactive_tab_fg | The RGB Value for the text colour of the inactive tabs      | (255, 255, 255) |   ![](https://i.postimg.cc/44FGsjYp/image.png)    |
+| default_theme   | The name of the theme to use when starting Ox               | default         |   ![](https://i.postimg.cc/NFgmd173/image.png)    |
+
+### Keys
+This is a section where you get to tell Ox what to do on what key binding. This is a very simple section to understand.
+
+```rust
+keys: {
+    Ctrl('q'): ["quit"], // Quit current document
+    Ctrl('s'): ["save"], // Save current document
+    Ctrl('n'): ["new"], // Create new document
+    Ctrl('o'): ["open"], // Open document
+    Alt('a'):  ["cmd"], // Access the command line
+},
+```
+In this example, you can see Oxa commands linked up to commands. The left side is the key binding, where `Ctrl` links up to the control key on your keyboard and the `Alt` links up to your alt key on your keyboard. The characters enclosed by the brackets are the key you need to press while holding the modifier key. The part on the right, you can see the array of Oxa commands to run. You can put your custom macros here or the pre-defined ones. You can bind any control or alt key you wish and link it to any commands.
 
 ### Languages
 The syntax highlighting works by selecting "tokens". Tokens are the parts of the code that you want highlighted.
@@ -207,9 +315,12 @@ You can create your own tokens by adding them to the languages section above. Th
 Here is an example of a highlights section:
 ```rust
 highlights: {
-    "strings":    (39, 222, 145),
-    "characters": (40, 198, 232),
-    "digits":     (40, 198, 232),
+    "default": {
+        "comments": (113, 113, 169),
+        "keywords": (134, 76, 232),
+        "strings":  (134, 76, 232),
+    },
 }
 ```
-Here we are assigning colours to the tokens `strings`, `characters` and `digits` defined in the languages section.
+Here we are assigning colours to the tokens `strings`, `characters` and `digits` defined in the languages section. The "default" is the theme name. You can store multiple themes in one config file and switch between them using the `theme` command which you can learn about in the Oxa section in this wiki.
+
