@@ -54,6 +54,12 @@ macOS does have support for Ox. If you are using the default terminal emulator f
 brew install ox
 ```
 
+### Macports
+```sh
+sudo port selfupdate
+sudo port install ox
+```
+
 # Other / Compiling from source
 If you don't have any of the platforms above you can compile from source.
 
