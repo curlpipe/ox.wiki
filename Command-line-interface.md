@@ -36,3 +36,26 @@ You can also change the configuration directory by running
 ox --config /path/to/configuration.ron
 ```
 The editor will read a specific configuration file on your system.
+
+In versions above 0.2.7, you can use a handy trick from the command line to jump to a specific location in the file. You can do this by formatting your files like this:
+```sh
+ox file.txt:100
+```
+This above will open `file.txt` and automatically go to the 100th line in the file
+
+Here's another example:
+```sh
+ox file.txt:100:10
+```
+This is another format in where it will open up `file.txt` and jump to the 100th line and 10th character across.
+
+In general, the format of this feature is as follows:
+```sh
+ox FILENAME:LINE:CHARACTER
+```
+
+Also in 0.2.7 and above, you can access a read only mode by providing the `-r` argument
+```sh
+ox -r file.txt
+```
+This will open `file.txt` in read only mode. This means that you will not be able to edit the file.
