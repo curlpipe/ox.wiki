@@ -37,6 +37,7 @@ If your configuration file has missing fields or has invalid syntax, you will se
         line_number_padding_left:  1, // Line number padding on the left
         tab_width:                 4, // The amount of spaces for a tab
         undo_period:               5, // Seconds of inactivity for undo
+        wrap_cursor:            true, // Determines wheter the cursor wraps around
         // Values:
         // %f - File name
         // %F - File name with full path
@@ -73,25 +74,40 @@ If your configuration file has missing fields or has invalid syntax, you will se
             "move 1 down",  // Move cursor down to empty line
             "load line 1",  // Overwrite empty line with line in bank #1
         ],
+        // Macro to save with root permission
+        "save #": [
+            // SHCS: Shell with confirmation and substitution
+            // With substitution, `%C` becomes the current documents contents
+            // `%F` becomes the file path of the current document
+            "shcs sudo cat > %F << EOF\n%CEOF", // '%F' is the current file name
+            "is saved", // Set the status of the file to saved
+        ],
     },
     // RGB values for the colours of Ox
     theme: Theme(
-        editor_bg:        (41, 41, 61), // The main background color
-        editor_fg:        (255, 255, 255), // The default text color
-        status_bg:        (59, 59, 84), // The background color of the status line
-        status_fg:        (35, 240, 144), // The text color of the status line
-        line_number_fg:   (65, 65, 98), // The text color of the line numbers
-        active_tab_fg:    (255, 255, 255), // The text color of the active tab
-        active_tab_bg:    (41, 41, 61), //  The background color of the active tab
-        inactive_tab_fg:  (255, 255, 255), // The text color of the inactive tab(s)
-        inactive_tab_bg:  (59, 59, 84), // The text color of the inactive tab(s)
+        transparent_editor: false,         // Makes editor background transparent
+        editor_bg:          (41, 41, 61), // The main background color
+        editor_fg:          (255, 255, 255), // The default text color
+        status_bg:          (59, 59, 84), // The background color of the status line
+        status_fg:          (35, 240, 144), // The text color of the status line
+        line_number_fg:     (73, 73, 110), // The text color of the line numbers
+        line_number_bg:     (49, 49, 73), // The background color of the line numbers
+        active_tab_fg:      (255, 255, 255), // The text color of the active tab
+        active_tab_bg:      (41, 41, 61), //  The background color of the active tab
+        inactive_tab_fg:    (255, 255, 255), // The text color of the inactive tab(s)
+        inactive_tab_bg:    (59, 59, 84), // The text color of the inactive tab(s)
+        warning_fg:         (208, 164, 79), // Text colour of the warning message
+        error_fg:           (224, 113, 113), // Text colour of the warning message
+        info_fg:            (255, 255, 255), // Text colour of the warning message
         default_theme:    "default", // The default syntax highlights to use
+        fallback:         true, // Enables use of fallback themes (if detected)
     ),
     // Colours for the syntax highlighting
     highlights: {
         "default": {
             "comments":   (113, 113, 169),
             "keywords":   (134, 76, 232),
+            "namespaces": (134, 76, 232),
             "references": (134, 76, 232),
             "strings":    (39, 222, 145),
             "characters": (40, 198, 232),
@@ -104,10 +120,15 @@ If your configuration file has missing fields or has invalid syntax, you will se
             "headers":    (47, 141, 252),
             "symbols":    (47, 141, 252),
             "global":     (86, 217, 178),
+            "operators":  (86, 217, 178),
+            "regex":      (40, 198, 232),
+            "search_active":   (41, 73, 131),
+            "search_inactive": (29, 52, 93),
         },
         "alternative": {
             "comments":   (113, 113, 169),
             "keywords":   (64, 86, 244),
+            "namespaces": (64, 86, 244),
             "references": (64, 86, 244),
             "strings":    (76, 224, 179),
             "characters": (110, 94, 206),
@@ -120,25 +141,37 @@ If your configuration file has missing fields or has invalid syntax, you will se
             "headers":    (141, 129, 217),
             "symbols":    (249, 233, 0),
             "global":     (76, 224, 179),
+            "operators":  (76, 224, 179),
+            "regex":      (4, 95, 204),
+            "search_active":   (41, 73, 131),
+            "search_inactive": (29, 52, 93),
         },
     },
     // Key bindings
     keys: {
         // Keybinding: [Oxa commands]
-        Ctrl('q'): ["quit"], // Quit current document
-        Ctrl('s'): ["save"], // Save current document
-        Ctrl('w'): ["save ?"], // Save current document as
-        Ctrl('p'): ["save *"], // Save all open documents
-        Ctrl('n'): ["new"], // Create new document
-        Ctrl('o'): ["open"], // Open document
-        Ctrl('d'): ["prev"], // Move to previous tab
-        Ctrl('h'): ["next"], // Move to next tab
-        Ctrl('z'): ["undo"], // Undo last edit
-        Ctrl('y'): ["redo"], // Redo last edit
-        Ctrl('f'): ["search"], // Trigger search command
-        Ctrl('r'): ["replace"], // Trigger replace command
-        Ctrl('a'): ["replace *"], // Trigger replace all command
-        Alt('a'):  ["cmd"], // Open the command line
+        Ctrl(Char('q')): ["quit"], // Quit current document
+        Ctrl(Char('s')): ["save"], // Save current document
+        Alt(Char('s')):  ["save ?"], // Save current document as
+        Ctrl(Char('w')): ["save *"], // Save all open documents
+        Ctrl(Char('n')): ["new"], // Create new document
+        Ctrl(Char('o')): ["open"], // Open document
+        Ctrl(Left):      ["prev"], // Move to previous tab
+        Ctrl(Right):     ["next"], // Move to next tab
+        Ctrl(Char('z')): ["undo"], // Undo last edit
+        Ctrl(Char('y')): ["redo"], // Redo last edit
+        Ctrl(Char('f')): ["search"], // Trigger search command
+        Ctrl(Char('r')): ["replace"], // Trigger replace command
+        Ctrl(Char('a')): ["replace *"], // Trigger replace all command
+        Ctrl(Up):        ["move line up"], // Move line up
+        Ctrl(Down):      ["move line down"], // Move line down
+        Ctrl(Delete):    ["delete word left"], // Delete word
+        Alt(Char('a')):  ["cmd"], // Open the command line
+        // Show help message URL
+        F(1):   [
+            "sh echo You can get help here:",
+            "shc echo https://github.com/curlpipe/ox/wiki",
+        ]
     },
     // Language specific settings
     languages: [
@@ -159,16 +192,41 @@ If your configuration file has missing fields or has invalid syntax, you will se
                 "u8", "u16", "u32", "u64", "u128", "usize",
                 "i8", "i16", "i32", "i64", "i128", "isize",
                 "f32", "f64", "String", "Vec", "str", "Some", "bool",
-                "None", "Box", "Result", "Option", "Ok", "Err",
+                "None", "Box", "Result", "Option", "Ok", "Err", "Self",
+                "std"
             ],
             // Syntax definitions
             definitions: {
+                "operators":  [
+                    r"(=)",
+                    r"(\+)",
+                    r"(\-)",
+                    r"(\*)",
+                    r"[^/](/)[^/]",
+                    r"(\+=)",
+                    r"(\-=)",
+                    r"(\*=)",
+                    r"(\\=)",
+                    r"(==)",
+                    r"(!=)",
+                    r"(\?)",
+                    r"(>=)",
+                    r"(<=)",
+                    r"(<)",
+                    r"(>)",
+                ],
+                "namespaces": [
+                    r"([a-z_][A-Za-z0-9_]*)::",
+                ],
                 "comments":   [
                     "(?m)(//.*)$", 
                     "(?ms)(/\\*.*?\\*/)",
                 ],
                 "strings":    [
-                    "(\".*?\")",
+                    "\"(?:[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*)\"",
+                    "(r\".*?\")",
+                    "(?ms)(r#\".*?\"#)",
+                    "(?ms)(#\".*?\"#)",
                 ],
                 "characters": [
                     "('.')", 
@@ -184,20 +242,26 @@ If your configuration file has missing fields or has invalid syntax, you will se
                 ],
                 "functions":  [
                     "fn\\s+([a-z_][A-Za-z0-9_]*)\\s*\\(",
+                    r"\.([a-z_][A-Za-z0-9_]*)\s*\(",
+                    r"([a-z_][A-Za-z0-9_]*)\s*\(",
                 ],
                 "structs":    [
                     "(?:trait|enum|struct|impl)\\s+([A-Z][A-Za-z0-9_]*)\\s*", 
                     "impl(?:<.*?>|)\\s+([A-Z][A-Za-z0-9_]*)",
                     "([A-Z][A-Za-z0-9_]*)::",
+                    r"([A-Z][A-Za-z0-9_]*)\s*\(",
                     "impl.*for\\s+([A-Z][A-Za-z0-9_]*)",
+                    r"::\s*([a-z_][A-Za-z0-9_]*)\s*\(",
                 ],
                 "macros":     [
                     "\\b([a-z_][a-zA-Z0-9_]*!)",
+                    r"(\$[a-z_][A-Za-z0-9_]*)",
                 ],
                 "attributes": [
                     "(?ms)^\\s*(#(?:!|)\\[.*?\\])",
                 ],
                 "references": [
+                    "(&)",
                     "&str", "&mut", "&self", 
                     "&i8", "&i16", "&i32", "&i64", "&i128", "&isize",
                     "&u8", "&u16", "&u32", "&u64", "&u128", "&usize",
@@ -207,6 +271,7 @@ If your configuration file has missing fields or has invalid syntax, you will se
         ),
     ],
 )
+
 ```
 
 ## The parts of the configuration file
@@ -221,6 +286,7 @@ If your configuration file has missing fields or has invalid syntax, you will se
 | status_left  | This is where the format of the left part of the status line is held, you can see the default configration file to learn how this is formatted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |  %f%d %D │ %n %i        |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
 | status_right | This is where the format of the right part of the status line is held, you can see the default configration file to learn how this is formatted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 並 %l / %L │ 﫦(%x, %y) |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
 | tab          | This is where the format of the tab line is held, you can see the default configuration file to learn how this is formatted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | %I%f%d        |   ![](https://i.postimg.cc/tC8nsjnz/image.png)    |
+| wrap_cursor          | When true, this will make it so that when the cursor is at the end of a line and you press the right key, it'll wrap over onto the line below at the beginning of the line, conversely if you press the left key on the start of the line, it'll wrap around onto the line above.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | true        |   ![](https://i.postimg.cc/zf19WBhm/image.png)    |
 
 ### Macros
 This is where the macros are stored. Macros are a group of Oxa commands that tell the editor to do an action. Ox comes with several fundamental built-in macros that you can utilise and combine to create more complicated and specific purpose editing functions. An example could be writing a macro to move the line that the cursor is in up or down.
@@ -250,25 +316,31 @@ This contains the colours for the parts of the editor such as the background col
 | status_bg       | The RGB Value for the background of the status line         | (59, 59, 84)    |   ![](https://i.postimg.cc/ZYv7vQf8/image.png)    |
 | status_fg       | The RGB Value for the text colour of the status line        | (35, 240, 144)  |   ![](https://i.postimg.cc/ZYv7vQf8/image.png)    |
 | line_number_fg  | The RGB Value for the text colour of the line numbers       | (65, 65, 98)    |   ![](https://i.postimg.cc/0j70WL3h/image.png)    |
+| line_number_bg  | The RGB Value for the background colour of the line numbers | (49, 49, 73)    |   ![](https://i.postimg.cc/0j70WL3h/image.png)    |
 | active_tab_fg   | The RGB Value for the text colour for the active tab colour | (255, 255, 255) |    ![](https://i.postimg.cc/7hbySnWC/image.png)   |
 | active_tab_bg   | The RGB Value for the background of the active tab          | (41, 41, 61)    |   ![](https://i.postimg.cc/7hbySnWC/image.png)    |
 | inactive_tab_bg | The RGB Value for the background of the inactive tabs       | (59, 59, 84)    |    ![](https://i.postimg.cc/44FGsjYp/image.png])   |
 | inactive_tab_fg | The RGB Value for the text colour of the inactive tabs      | (255, 255, 255) |   ![](https://i.postimg.cc/44FGsjYp/image.png)    |
+| warning_fg | The RGB Value for the text of the warning message      | (208, 164, 79) |   ![](https://i.postimg.cc/44FGsjYp/image.png)    |
+| error_fg | The RGB Value for the text of the error message      | (224, 113, 113) |   ![](https://i.postimg.cc/44FGsjYp/image.png)    |
+| info_fg | The RGB Value for the text of the info message      | (255, 255, 255) |   ![](https://i.postimg.cc/44FGsjYp/image.png)    |
 | default_theme   | The name of the theme to use when starting Ox               | default         |   ![](https://i.postimg.cc/NFgmd173/image.png)    |
+| transparent_editor   | When true, this will make your editor transparent               | true         |   ![](https://i.postimg.cc/rsPHpGxT/image.png)    |
+| fallback   | When true, this will allow the editor to switch to the fallback 16 bit colours on terminals that don't support true 24 bit colours, like the TTY.               | true         |   ![](https://i.postimg.cc/WbQ5d1FM/image.png)    |
 
 ### Keys
 This is a section where you get to tell Ox what to do on what key binding. This is a very simple section to understand.
 
 ```rust
 keys: {
-    Ctrl('q'): ["quit"], // Quit current document
-    Ctrl('s'): ["save"], // Save current document
-    Ctrl('n'): ["new"], // Create new document
-    Ctrl('o'): ["open"], // Open document
-    Alt('a'):  ["cmd"], // Access the command line
+    Ctrl(Char('q')): ["quit"], // Quit current document
+    Ctrl(Char('s')): ["save"], // Save current document
+    Ctrl(Char('n')): ["new"], // Create new document
+    Ctrl(Char('o')): ["open"], // Open document
+    Alt(Char('a')):  ["cmd"], // Access the command line
 },
 ```
-In this example, you can see Oxa commands linked up to commands. The left side is the key binding, where `Ctrl` links up to the control key on your keyboard and the `Alt` links up to your alt key on your keyboard. The characters enclosed by the brackets are the key you need to press while holding the modifier key. The part on the right, you can see the array of Oxa commands to run. You can put your custom macros here or the pre-defined ones. You can bind any control or alt key you wish and link it to any commands.
+In this example, you can see Oxa commands linked up to commands. The left side is the key binding, where `Ctrl` links up to the control key on your keyboard and the `Alt` links up to your alt key on your keyboard. The characters enclosed by the brackets are the key you need to press while holding the modifier key. The part on the right, you can see the array of Oxa commands to run. You can put your custom macros here or the pre-defined ones. You can bind any control or alt key you wish and link it to any commands. `Char` is a character key on your keyboard like `a` or `b`. Other examples can be seen in the configuration file e.g. using arrow keys.
 
 ### Languages
 The syntax highlighting works by selecting "tokens". Tokens are the parts of the code that you want highlighted.
