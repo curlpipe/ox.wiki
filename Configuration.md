@@ -107,12 +107,16 @@ found in `colors.active_tab_bg` and `colors.active_tab_fg`
 
 it can be set (for example) like `colors.active_tab_fg = "black"`
 
+![](https://i.postimg.cc/7hbySnWC/image.png)
+
 ---
 **Inactive Tabs**
 
 found in `colors.inactive_tab_bg` and `colors.inactive_tab_fg`
 
 it can be set (for example) like `colors.inactive_tab_bg = "black"`
+
+![](https://i.postimg.cc/44FGsjYp/image.png])
 
 ---
 **Info Message**
@@ -125,7 +129,7 @@ foreground found in `colors.info_fg`
 
 it can be set (for example) like `colors.info_fg = "black"`
 
-![](https://i.postimg.cc/44FGsjYp/image.png)
+![](https://i.postimg.cc/3W5ptFFW/image.png)
 
 ---
 **Warning Message**
@@ -138,7 +142,7 @@ foreground found in `colors.warning_fg`
 
 it can be set (for example) like `colors.warning_fg = "black"`
 
-![](https://i.postimg.cc/44FGsjYp/image.png)
+![](https://i.postimg.cc/sfBN0fJR/image.png)
 
 ---
 **Error Message Background**
@@ -151,7 +155,7 @@ foreground found in `colors.error_fg`
 
 it can be set (for example) like `colors.error_fg = "black"`
 
-![](https://i.postimg.cc/44FGsjYp/image.png)
+![](https://i.postimg.cc/nrQBKP76/image.png)
 
 ---
 
