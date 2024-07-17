@@ -53,54 +53,41 @@ You can change the colours of the editor by setting the following variables:
 Note `foreground` is equivalent to text colour and `background` is the background colour of the text.
 
 ---
-**Editor Background**
+**Editor**
 
-found in `colors.editor_bg`
+background found in `colors.editor_bg`
 
 it can be set (for example) like `colors.editor_bg = "black"`
 
 ![](https://i.postimg.cc/Jnx1Nn7F/image.png)
 
----
-**Editor Foreground**
-
-found in `colors.editor_fg`
+foreground found in `colors.editor_fg`
 
 it can be set (for example) like `colors.editor_fg = "black"`
 
 ![](https://i.postimg.cc/vHzW4Ld7/image.png)
 
 ---
-**Line Number Background**
+**Line Numbers**
 
-found in `colors.line_number_bg`
+background found in `colors.line_number_bg`
 
 it can be set (for example) like `colors.line_number_bg = "black"`
 
-![](https://i.postimg.cc/0j70WL3h/image.png)
-
----
-**Line Number Foreground**
-
-found in `colors.line_number_fg`
+foreground found in `colors.line_number_fg`
 
 it can be set (for example) like `colors.line_number_fg = "black"`
 
 ![](https://i.postimg.cc/0j70WL3h/image.png)
 
 ---
-**Status Line Background**
+**Status Line**
 
-found in `colors.status_bg`
+background found in `colors.status_bg`
 
 it can be set (for example) like `colors.status_bg = "black"`
 
-![](https://i.postimg.cc/ZYv7vQf8/image.png)
-
----
-**Status Line Foreground**
-
-found in `colors.status_fg`
+foreground found in `colors.status_fg`
 
 it can be set (for example) like `colors.status_fg = "black"`
 
@@ -114,32 +101,40 @@ found in `colors.highlight`
 it can be set (for example) like `colors.highlight = "black"`
 
 ---
-**Info Message Background**
+**Active Tabs**
 
-found in `colors.info_bg`
+found in `colors.active_tab_bg` and `colors.active_tab_fg`
+
+it can be set (for example) like `colors.active_tab_fg = "black"`
+
+---
+**Inactive Tabs**
+
+found in `colors.inactive_tab_bg` and `colors.inactive_tab_fg`
+
+it can be set (for example) like `colors.inactive_tab_bg = "black"`
+
+---
+**Info Message**
+
+background found in `colors.info_bg`
 
 it can be set (for example) like `colors.info_bg = "black"`
 
----
-**Info Message Foreground**
-
-found in `colors.info_fg`
+foreground found in `colors.info_fg`
 
 it can be set (for example) like `colors.info_fg = "black"`
 
 ![](https://i.postimg.cc/44FGsjYp/image.png)
 
 ---
-**Warning Message Background**
+**Warning Message**
 
-found in `colors.warning_bg`
+background found in `colors.warning_bg`
 
 it can be set (for example) like `colors.warning_bg = "black"`
 
----
-**Warning Message Foreground**
-
-found in `colors.warning_fg`
+foreground found in `colors.warning_fg`
 
 it can be set (for example) like `colors.warning_fg = "black"`
 
@@ -148,22 +143,21 @@ it can be set (for example) like `colors.warning_fg = "black"`
 ---
 **Error Message Background**
 
-found in `colors.error_bg`
+background found in `colors.error_bg`
 
 it can be set (for example) like `colors.error_bg = "black"`
+
+foreground found in `colors.error_fg`
+
+it can be set (for example) like `colors.error_fg = "black"`
 
 ![](https://i.postimg.cc/44FGsjYp/image.png)
 
 ---
-**Error Message Foreground**
-
-found in `colors.error_fg`
-
-it can be set (for example) like `colors.error_fg = "black"`
-
----
 
 ### Syntax Highlighter Colours
+
+![](https://i.postimg.cc/ygbDd3Gj/image.png)
 
 The `syntax` object is in charge of all things syntax highlighting.
 
