@@ -52,19 +52,98 @@ You can change the colours of the editor by setting the following variables:
 
 Note `foreground` is equivalent to text colour and `background` is the background colour of the text.
 
-- **Editor Background** - found in `colors.editor_bg` and can be set (for example) like `colors.editor_bg = "black"`
-- **Editor Foreground** - found in `colors.editor_fg` and can be set (for example) like `colors.editor_fg = "black"`
-- **Line Number Background** - found in `colors.line_number_bg` and can be set (for example) like `colors.line_number_bg = "black"`
-- **Line Number Foreground** - found in `colors.line_number_fg` and can be set (for example) like `colors.line_number_fg = "black"`
-- **Status Line Background** - found in `colors.status_bg` and can be set (for example) like `colors.status_bg = "black"`
-- **Status Line Foreground** - found in `colors.status_fg` and can be set (for example) like `colors.status_fg = "black"`
-- **Highlight** - found in `colors.highlight` and can be set (for example) like `colors.highlight = "black"`
-- **Info Message Background** - found in `colors.info_bg` and can be set (for example) like `colors.info_bg = "black"`
-- **Info Message Foreground** - found in `colors.info_fg` and can be set (for example) like `colors.info_fg = "black"`
-- **Warning Message Background** - found in `colors.warning_bg` and can be set (for example) like `colors.warning_bg = "black"`
-- **Warning Message Foreground** - found in `colors.warning_fg` and can be set (for example) like `colors.warning_fg = "black"`
-- **Error Message Background** - found in `colors.error_bg` and can be set (for example) like `colors.error_bg = "black"`
-- **Error Message Foreground** - found in `colors.error_fg` and can be set (for example) like `colors.error_fg = "black"`
+---
+**Editor Background**
+
+found in `colors.editor_bg`
+
+it can be set (for example) like `colors.editor_bg = "black"`
+
+---
+**Editor Foreground**
+
+found in `colors.editor_fg`
+
+it can be set (for example) like `colors.editor_fg = "black"`
+
+---
+**Line Number Background**
+
+found in `colors.line_number_bg`
+
+it can be set (for example) like `colors.line_number_bg = "black"`
+
+---
+**Line Number Foreground**
+
+found in `colors.line_number_fg`
+
+it can be set (for example) like `colors.line_number_fg = "black"`
+
+---
+**Status Line Background**
+
+found in `colors.status_bg`
+
+it can be set (for example) like `colors.status_bg = "black"`
+
+---
+**Status Line Foreground**
+
+found in `colors.status_fg`
+
+it can be set (for example) like `colors.status_fg = "black"`
+
+---
+**Highlight**
+
+found in `colors.highlight`
+
+it can be set (for example) like `colors.highlight = "black"`
+
+---
+**Info Message Background**
+
+found in `colors.info_bg`
+
+it can be set (for example) like `colors.info_bg = "black"`
+
+---
+**Info Message Foreground**
+
+found in `colors.info_fg`
+
+it can be set (for example) like `colors.info_fg = "black"`
+
+---
+**Warning Message Background**
+
+found in `colors.warning_bg`
+
+it can be set (for example) like `colors.warning_bg = "black"`
+
+---
+**Warning Message Foreground**
+
+found in `colors.warning_fg`
+
+it can be set (for example) like `colors.warning_fg = "black"`
+
+---
+**Error Message Background**
+
+found in `colors.error_bg`
+
+it can be set (for example) like `colors.error_bg = "black"`
+
+---
+**Error Message Foreground**
+
+found in `colors.error_fg`
+
+it can be set (for example) like `colors.error_fg = "black"`
+
+---
 
 ### Syntax Highlighter Colours
 
