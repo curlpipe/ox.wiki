@@ -59,12 +59,16 @@ found in `colors.editor_bg`
 
 it can be set (for example) like `colors.editor_bg = "black"`
 
+![](https://i.postimg.cc/Jnx1Nn7F/image.png)
+
 ---
 **Editor Foreground**
 
 found in `colors.editor_fg`
 
 it can be set (for example) like `colors.editor_fg = "black"`
+
+![](https://i.postimg.cc/vHzW4Ld7/image.png)
 
 ---
 **Line Number Background**
@@ -73,12 +77,16 @@ found in `colors.line_number_bg`
 
 it can be set (for example) like `colors.line_number_bg = "black"`
 
+![](https://i.postimg.cc/0j70WL3h/image.png)
+
 ---
 **Line Number Foreground**
 
 found in `colors.line_number_fg`
 
 it can be set (for example) like `colors.line_number_fg = "black"`
+
+![](https://i.postimg.cc/0j70WL3h/image.png)
 
 ---
 **Status Line Background**
@@ -87,12 +95,16 @@ found in `colors.status_bg`
 
 it can be set (for example) like `colors.status_bg = "black"`
 
+![](https://i.postimg.cc/ZYv7vQf8/image.png)
+
 ---
 **Status Line Foreground**
 
 found in `colors.status_fg`
 
 it can be set (for example) like `colors.status_fg = "black"`
+
+![](https://i.postimg.cc/ZYv7vQf8/image.png)
 
 ---
 **Highlight**
@@ -115,6 +127,8 @@ found in `colors.info_fg`
 
 it can be set (for example) like `colors.info_fg = "black"`
 
+![](https://i.postimg.cc/44FGsjYp/image.png)
+
 ---
 **Warning Message Background**
 
@@ -129,12 +143,16 @@ found in `colors.warning_fg`
 
 it can be set (for example) like `colors.warning_fg = "black"`
 
+![](https://i.postimg.cc/44FGsjYp/image.png)
+
 ---
 **Error Message Background**
 
 found in `colors.error_bg`
 
 it can be set (for example) like `colors.error_bg = "black"`
+
+![](https://i.postimg.cc/44FGsjYp/image.png)
 
 ---
 **Error Message Foreground**
