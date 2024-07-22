@@ -159,60 +159,6 @@ it can be set (for example) like `colors.error_fg = "black"`
 
 ---
 
-### Syntax Highlighter Colours
-
-![](https://i.postimg.cc/ygbDd3Gj/image.png)
-
-The `syntax` object is in charge of all things syntax highlighting.
-
-Use the `set` method to set the colour of certain tokens.
-
-Note "tokens" refers to the different snippets of programs that should be highlighted. For example "return" is a keyword in many languages, and therefore, all keywords found in a source file will become "keyword tokens" and will all share a common colour. For example, in rust, keyword tokens include "return", "fn", "if" etc, and it makes sense that all these should be the same colour. These all become keyword tokens. 
-
-So to set the colour of these tokens, which themselves are groups of certain snippets of text (e.g. "return"), you can do the following:
-
-`syntax:set("TOKEN NAME", COLOUR)`
-
-where `TOKEN NAME` becomes the name of the token and `COLOUR` is the corresponding colour (see the `Format of Colours` section above to see how to write colours into the configuration file)
-
-So for example, if we wanted to make keywords orange, we should include the following in the configuration file:
-
-```lua
-syntax:set("keyword", {255, 165, 0})
-```
-
-Here, the RGB value of orange is provided.
-
-If you want a full list of the tokens that are provided to ox with explanations of what they cover, here you go:
-
-- `string` refers to strings in various programming languages
-- `comment` refers to comments in various programming languages
-- `digit` refers to digits in various programming languages
-- `keyword` refers to keywords in various programming languages
-- `attribute` refers to attributes in various programming languages
-- `character` refers to characters in various programming languages
-- `type` refers to types in various programming languages
-- `function` refers to function names in various programming languages
-- `header` refers to headers in various programming language
-- `macro` refers to macro names in various programming languages
-- `namespace` refers to namespaces in various programming languages
-- `struct` refers to the names of structs, classes, enums in various programming languages
-- `operator` refers to operators in various programming languages e.g. +, \-, \* etc
-- `boolean` refers to booleans in various programming langauges e.g. true / false
-- `table` refers to tables in various programming languages
-- `reference` refers to references in various programming languages
-- `tag` refers to tags in various markup langauges e.g. HTML \<p\> tags
-- `heading` refers to headings in various markup languages e.g. \# in markdown
-- `link` refers to links in various markup languages e.g. URLs
-- `key` refers to keys in various markup languages
-- `quote` refers to quotes in various markup languages e.g. \> in markdown
-- `bold` refers to quotes in various markup languages e.g. \*\* in markdown
-- `italic` refers to quotes in various markup languages e.g. \* in markdown
-- `block` refers to code blocks in various markup languages e.g. \`\`\` \`\`\` in markdown
-- `list` refers to bullet lists in various markup languages e.g. lines starting with \- in markdown
-
-You can set each of these tokens individually. I recommend using the default configuration file and tweaking it from there
-
 ### Line Numbers
 
 You can enable or disable line numbers by setting `line_numbers.enabled`
@@ -489,3 +435,127 @@ commands = {
 where we use the first argument as the first name and the second as the surname.
 
 E.g. `greet James Smith` would display `Nice to meet you, James Smith` to the console (here using both the first and second argument)
+
+## Syntax Highlighting Configuration
+
+### Theme
+
+![](https://i.postimg.cc/ygbDd3Gj/image.png)
+
+The `syntax` object is in charge of all things syntax highlighting.
+
+Use the `set` method to set the colour of certain tokens.
+
+Note "tokens" refers to the different snippets of programs that should be highlighted. For example "return" is a keyword in many languages, and therefore, all keywords found in a source file will become "keyword tokens" and will all share a common colour. For example, in Rust, keyword tokens include "return", "fn", "if" etc, and it makes sense that all these should be the same colour. These all become keyword tokens. 
+
+So to set the colour of these tokens, which themselves are groups of certain snippets of text (e.g. "return"), you can do the following:
+
+`syntax:set("TOKEN NAME", COLOUR)`
+
+where `TOKEN NAME` becomes the name of the token and `COLOUR` is the corresponding colour (see the `Format of Colours` section above to see how to write colours into the configuration file)
+
+So for example, if we wanted to make keywords orange, we should include the following in the configuration file:
+
+```lua
+syntax:set("keyword", {255, 165, 0})
+```
+
+Here, the RGB value of orange is provided.
+
+If you want a full list of the tokens that are provided to ox with explanations of what they cover, here you go:
+
+- `string` refers to strings in various programming languages
+- `comment` refers to comments in various programming languages
+- `digit` refers to digits in various programming languages
+- `keyword` refers to keywords in various programming languages
+- `attribute` refers to attributes in various programming languages
+- `character` refers to characters in various programming languages
+- `type` refers to types in various programming languages
+- `function` refers to function names in various programming languages
+- `header` refers to headers in various programming language
+- `macro` refers to macro names in various programming languages
+- `namespace` refers to namespaces in various programming languages
+- `struct` refers to the names of structs, classes, enums in various programming languages
+- `operator` refers to operators in various programming languages e.g. +, \-, \* etc
+- `boolean` refers to booleans in various programming langauges e.g. true / false
+- `table` refers to tables in various programming languages
+- `reference` refers to references in various programming languages
+- `tag` refers to tags in various markup langauges e.g. HTML \<p\> tags
+- `heading` refers to headings in various markup languages e.g. \# in markdown
+- `link` refers to links in various markup languages e.g. URLs
+- `key` refers to keys in various markup languages
+- `quote` refers to quotes in various markup languages e.g. \> in markdown
+- `bold` refers to quotes in various markup languages e.g. \*\* in markdown
+- `italic` refers to quotes in various markup languages e.g. \* in markdown
+- `block` refers to code blocks in various markup languages e.g. \`\`\` \`\`\` in markdown
+- `list` refers to bullet lists in various markup languages e.g. lines starting with \- in markdown
+
+You can set each of these tokens individually. I recommend using the default configuration file and tweaking it from there
+
+### Rules
+
+Ox, by default, comes with a wide variety of syntax highlighting support for various languages, but it isn't an exhaustive list and there will always be languages that aren't included by default (as there are so many of them).
+
+If you really want to support a certain file type in syntax highlighting, then you have the power to manually add it in via the configuration file at `~/.oxrc` (you will need to create this file first if you haven't already)
+
+It is a good idea to understand what I mean when I say "token". See the `Theme` section above for more information on what tokens are, and what tokens are included by default in the editor.
+
+First, it is worth going into the theory of how the syntax highlighting system in Ox works, below is a brief explanation of how it is designed.
+
+Please note, this is quite wordy and may be quite hard to understand without an example. It might be worth jumping back and forth between the example below and the theory, just to really make sure it "clicks" for you.
+
+- **tokens** - These are snippets of text that should be highlighted. For example "return" is a keyword in many languages, and therefore, all keywords found in a source file ought to become "keyword tokens" and will all share a common colour. For example, in Rust, keyword tokens include "return", "fn", "if" etc, and it makes sense that all these should be the same colour. These all become keyword tokens.
+- **patterns** - These are how we define what these snippets are. Ox uses regular expressions to define and identify different snippets of text. For example, if we want to make every single instance of a number a token of "digit", then the pattern we can use (in regex) is `[0-9]`, where all digits 0 through 9 are captured and can assigned as a "digit token".
+- **rules** - These are a group of patterns for a certain token, rules can come together to highlight a language. E.g. rules that each include their token and patterns of strings, digits, keywords etc etc to highlight a Python file.
+
+There are also different types of tokens:
+- **keyword** - Not to be confused with a keyword token! This is a type of token that will take a single pattern and assign all instances as a specified token. Tokens with the keyword type can not travel across multiple lines.
+- **bounded** - This will take two patterns, one starting pattern and one ending pattern. This is ideal for multi-line tokens, such as comments or strings.
+
+Creating keyword tokens can be done like this: `syntax:keyword(NAME, PATTERN)`
+
+You can also create multiple keyword tokens like this: `syntax:keywords(NAME, {PATTERN1, PATTERN2, ...})`
+
+where 
+- `NAME` is the name you want to assign to the token e.g. `digit` or `comment`.
+- `PATTERN` are the patterns that you want to attach to that token (as there is often more than one way of making a token, e.g. strings could be made up of `""` or `''`)
+
+Creating bounded tokens can be done like this: `syntax:bounded(NAME, START_PATTERN, END_PATTERN, ESCAPE)`
+
+where
+- `NAME` is the name you want to assign to the token e.g. `string` or `comment`
+- `START_PATTERN` is the pattern you want to start the token with e.g. `/*` for multiline comments
+- `END_PATTERN` is the pattern you want to end the token with e.g. `*/` for multiline comments
+- `ESCAPE` is true if you want to be able to escape the end pattern, and false if not e.g. `"here is a quote: \" but the string continues"`
+
+To attach these tokens you've made to the syntax highlighter, you must use the `syntax:new` method, which uses the following syntax: `syntax:new(FILE_EXTENSIONS, RULES)`
+
+where
+- `FILE_EXTENSIONS` is a list of file extensions that will trigger this syntax highlighting e.g. `{"c", "h"}` if you're writing syntax highlighting rules for C files, which have `.c` and `.h` extensions.
+- `RULES` is a list of rules that you would have defined (using the `keyword` and `bounded` methods)
+
+### Examples
+
+Now it's time to bring it all together with an example, where we write very basic syntax highlighting for a python file:
+
+```lua
+syntax:new(
+    -- File extensions of python files can be .py or .pyw
+    {"py", "pyw"},
+    -- Now let's define some rules
+    {
+        -- Adding in tokens of type keyword to highlight keywords in the language
+        syntax:keywords("keyword", {"def", "return", "print", "if", "else", "elif", "import"}),
+        -- Adding in a token of type keyword to highlight digits in the language
+        syntax:keyword("digit", "[0-9]+"),
+        -- Adding in a bounded token for strings
+        -- We allow escaping strings by passing true in 
+        -- (e.g. "a quote is \" not going to end the string")
+        -- Using a bounded token allows strings to be on multiple lines
+        syntax:bounded("string", "\"", "\"", true),
+    }
+)
+```
+
+This is a small example that is far from complete, but hopefully, it gives you an idea of how to write syntax highlighting rules for your own files.
+
