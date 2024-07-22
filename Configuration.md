@@ -348,7 +348,26 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:undo` | This command will trigger an undo action  | `editor:undo()` which will undo the last change the user made  |
 |  `editor:redo` | This command will trigger a redo action  | `editor:redo()` which will redo the last change the user made  |
 |  `editor:search` | This command will trigger the search wizard  | `editor:search()` which will ask the user for what they wish to search for and move the cursor along all matches  |
-|  `editor:replace` | This command open the replace wizard  | `editor:replace()` which will ask the user what they want to replace and what to replace with, and then provide options to replace certain instances or all instances  |
+|  `editor:replace` | This command will open the replace wizard  | `editor:replace()` which will ask the user what they want to replace and what to replace with, and then provide options to replace certain instances or all instances  |
+|  `editor:get_character` | This command will get the character that the cursor is currently over  | `editor:get_character()` which will return `e`, for example, if the cursor in the editor is next to the letter `e` in the document |
+|  `editor:get_character_at` | This command will get a character at a certain location within the document  | `editor:get_character_at(3, 1)` which will get the 3rd character on the first line |
+|  `editor:get_line` | This command will get the line the cursor is currently on in the document  | `editor:get_line()` which will get line 2, for example, if the cursor in the document is currently at line 2 |
+|  `editor:get_line_at` | This command will get the line at a certain index  | `editor:get_line_at(5)` which will get the fifth line in the document |
+|  `editor:move_to_document` | This command will move to a document that is currently open | `editor:move_to_document(0)` which will move to the first document that is open in the editor |
+|  `editor:move_previous_match` | This command will move to a previous instance of a certain string | `editor:move_previous_match("self")` which will search backwards until it finds the text `self`, and then move the cursor to where that text is in the document |
+|  `editor:move_next_match` | This command will move to the next instance of a certain string  | `editor:move_next_match("bar")` which will search forwards until it finds the text `bar`, and then move the cursor to where that text is in the document |
+|  `editor:hide_help_message` | This command will hide the in-editor help message  | `editor:hide_help_message()` which will hide the help message |
+|  `editor:show_help_message` | This command will show the in-editor help message | `editor:show_help_message()` which will show the help message |
+|  `editor:set_read_only` | This command will set the file's read only status  | `editor:set_read_only(true)` which will make the file that is currently open read only |
+|  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("py")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting |
+|  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
+|  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
+|  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
+|  `editor.document_type` | This command will return the type of document you're looking at  | `editor.document_type` which will return "Python", for example, if you are looking at a `.py` file |
+|  `editor.version` | This command will return the version of the editor  | `editor.version` which will return "0.4.3" if you're using version 0.4.3 of Ox |
+|  `editor.current_document_id` | This command will give the ID of the document that the user is currently looking at  | `editor.current_document_id` which will return `1` for example, if the user is looking at the second document open and `0` if the user is looking at the first one  |
+|  `editor.document_count` | This command will return the number of documents currently open  | `editor.document_count` which will return `5` if there are 5 documents currently open in the editor |
+|  `editor.help_visible` | This command will return true if the in-editor help message is showing, and false if not | `editor.help_visible` which will return false, for example, if the in-editor help message is hidden |
 
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
 
