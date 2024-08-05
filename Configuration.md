@@ -249,6 +249,8 @@ If there is a feature you would like to integrate into Ox that doesn't currently
 
 As with the rest of the configuration, the language used is Lua and plug-ins are defined in the same configuration file (`~/.oxrc`)
 
+You can also use other people's plug-ins. See the `plugins` folder in the repository to see some pre-made plugins, including auto bracket pairs and automatic indentation. To enable these plug-ins, please see the `Plugin Distribution` section below.
+
 ### Editor API
 
 You are very likely going to want to interact with the editor somehow, whether it's displaying a message to the user, or writing some text for them. The way to interact with the editor is through the API. There are a wide range of methods available for you to call, attached to an  `editor` table.
@@ -435,6 +437,57 @@ commands = {
 where we use the first argument as the first name and the second as the surname.
 
 E.g. `greet James Smith` would display `Nice to meet you, James Smith` to the console (here using both the first and second argument)
+
+### Distribution of Plug-ins
+
+There may come a time where you want to distribute your plug-in or download someone else's plug-in.
+
+#### Downloading a Plug-in
+
+You can see a list of plug-ins you might want to use in the `plugins` folder in the repository. This includes plug-ins such as auto bracket pairs (for quick editing) and auto indentation in code files.
+
+You may also find another plug-in elsewhere, such as on github.
+
+Plug-ins should be in a single lua file (or multiple lua files with a central one that imports the others).
+
+Download all lua files and place them in your `~/.config/ox/` folder (on unix based systems) or in an `ox` folder in your user's home directory on windows (e.g. `C:/Users/Boris/ox/`).
+
+Then, in your configuration file, you can import plugins by using the `load_plugin` function.
+
+##### Example
+
+Say you want to install the `pairs.lua` plug-in, which is included in the `plugins` folder.
+
+1. Download it and put it in the `~/.config/ox/` folder as `~/.config/ox/pairs.lua`
+2. Load it in your configuration file (it is best to put it at the bottom of the config file)
+    ```lua
+    load_plugin("pairs.lua")
+    ```
+    Ox will look in the directory for the plug-in `pairs.lua`, which we downloaded in step 1
+3. Now when the editor is opened, the plugin should be up and running
+
+
+#### Packaging a Plug-in
+
+If you want to override or set key bindings in your plug-in, you can do it, for example, like this:
+
+```lua
+event_mapping["ctrl_h"] = function()
+    -- Your plugin code goes here
+end
+```
+
+This just adds to the same `event_mapping` object the user has in their config file.
+
+Similarly, to add in a command, you can do the following:
+
+```lua
+commands["name"] = function(arguments)
+    -- Your plugin code goes here
+end
+```
+
+To package a plug-in, simply take the lua files where you have written your plug-in and then you are free to distribute them on github or through other means where users can download and import them.
 
 ## Syntax Highlighting Configuration
 
