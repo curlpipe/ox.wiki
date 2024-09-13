@@ -29,6 +29,17 @@ You can change many aspects of Ox:
 - Line numbers
 - Status line contents and padding / alignment
 - Contents and visibility of the greeting message
+- Mouse behaviour
+
+### Mouse
+
+This is currently disabled by default, but will become enabled by default after some work.
+
+You can enable it by including the following line:
+
+```
+terminal.mouse_enabled = true
+```
 
 ### Format of Colours
 
