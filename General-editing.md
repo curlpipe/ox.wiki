@@ -9,7 +9,7 @@ You can type straight into the document and use the backspace, return, tab and d
 | `Ctrl + Q`  | Exits the current tab or the editor if only one tab open.  | 
 | `Ctrl + S`  | Saves the open file to the disk.  | 
 | `Alt + S`   | Prompts you for a file name and saves it to disk as that file name.  | 
-| `Ctrl + A`  | Saves all the currently open files to the disk. | 
+| `Alt + A`   | Saves all the currently open files to the disk. | 
 | `Ctrl + N`  | Creates a new tab with a blank document.  | 
 | `Ctrl + O`  | Prompts you for a file and opens that file in a new tab.  | 
 | `Ctrl + F`  | Searches the document for a search query. Allows pressing of <kbd>←</kbd> to move the cursor to the previous occurance fof the query and <kbd>→</kbd> to move to the next occurance of the query. Press <kbd>Return</kbd> or <kbd>Esc</kbd> to leave the search. Note: you can use regular expressions for search queries. | 
@@ -19,6 +19,9 @@ You can type straight into the document and use the backspace, return, tab and d
 | `Ctrl + K`  | Opens the command line.  | 
 | `Shift + Left`  | Navigates to the previous tab.  | 
 | `Shift + Right`  | Navigates to the next tab.  | 
+| `Ctrl + C`  | Copy text from document.  | 
+| `Ctrl + V`  | Paste text from clipboard.  | 
+| `Ctrl + A`  | Select all text in the document.  | 
 
 Feel free to play around with these command shortcuts to get familiar with them.
 
