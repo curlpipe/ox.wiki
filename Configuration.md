@@ -24,22 +24,32 @@ See the `Configuration` section below to see more details on how the configurati
 ## Configuration
 
 You can change many aspects of Ox:
+- Mouse behaviour
 - Colours of the editor
 - Colours of the syntax highlighter
 - Line numbers
 - Status line contents and padding / alignment
 - Contents and visibility of the greeting message
-- Mouse behaviour
 
 ### Mouse
 
-This is currently disabled by default, but will become enabled by default after some work.
+This is enabled by default.
 
-You can enable it by including the following line:
+This feature will enable you to click on parts of the document and select / copy / paste text natively.
+
+Note that you can change the selection colour as in the following example:
 
 ```
-terminal.mouse_enabled = true
+colors.selection_bg = "black"
+colors.selection_fg = "white"
 ```
+
+You can disable it by including the following line:
+
+```
+terminal.mouse_enabled = false
+```
+
 
 ### Format of Colours
 
