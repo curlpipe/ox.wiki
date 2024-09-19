@@ -6,24 +6,46 @@ You can type straight into the document and use the backspace, return, tab and d
 
 | Keybinding  | What it does  |
 | ------------ | ------------ |
-| `Ctrl + Q`  | Exits the current tab or the editor if only one tab open.  | 
-| `Ctrl + S`  | Saves the open file to the disk.  | 
-| `Alt + S`   | Prompts you for a file name and saves it to disk as that file name.  | 
-| `Alt + A`   | Saves all the currently open files to the disk. | 
-| `Ctrl + N`  | Creates a new tab with a blank document.  | 
-| `Ctrl + O`  | Prompts you for a file and opens that file in a new tab.  | 
-| `Ctrl + F`  | Searches the document for a search query. Allows pressing of <kbd>←</kbd> to move the cursor to the previous occurance fof the query and <kbd>→</kbd> to move to the next occurance of the query. Press <kbd>Return</kbd> or <kbd>Esc</kbd> to leave the search. Note: you can use regular expressions for search queries. | 
-| `Ctrl + Z`  | Undoes your last action. The changes are committed to the undo stack every time you press the space bar, create / destroy a new line and when there is no activity after a certain period of time which can be used to capture points where you pause for thought or grab a coffee etc... | 
-| `Ctrl + Y`  | Redoes your last action. The changes are committed to the undo stack every time you press the space bar, create / destroy a new line and when there is no activity after a certain period of time which can be used to capture points where you pause for thought or grab a coffee etc... | 
-| `Ctrl + R`  | Allows replacing of occurances in the document. Uses the same keybindings as the search feature: <kbd>←</kbd> to move the cursor to the previous occurance of the query and <kbd>→</kbd> to move to the next occurance of the query. You can also press <kbd>Return</kbd> to carry out the replace action. To exit replace mode once you're finished, you can press <kbd>Esc</kbd>. You can also use <kbd>Space</kbd> to replace every instance in the document at once. Note: you can use regular expressions for search queries. | 
-| `Ctrl + K`  | Opens the command line.  | 
-| `Shift + Left`  | Navigates to the previous tab.  | 
-| `Shift + Right`  | Navigates to the next tab.  | 
-| `Ctrl + C`  | Copy text from document.  | 
-| `Ctrl + V`  | Paste text from clipboard.  | 
-| `Ctrl + A`  | Select all text in the document.  | 
+| `Ctrl + Q`  | Exits the current tab or the editor if only one tab open.  |
+| `Ctrl + S`  | Saves the open file to the disk.  |
+| `Alt + S`   | Prompts you for a file name and saves it to disk as that file name.  |
+| `Alt + A`   | Saves all the currently open files to the disk. |
+| `Ctrl + N`  | Creates a new tab with a blank document.  |
+| `Ctrl + O`  | Prompts you for a file and opens that file in a new tab.  |
+| `Ctrl + F`  | Searches the document for a search query. Allows pressing of <kbd>←</kbd> to move the cursor to the previous occurance fof the query and <kbd>→</kbd> to move to the next occurance of the query. Press <kbd>Return</kbd> or <kbd>Esc</kbd> to leave the search. Note: you can use regular expressions for search queries. |
+| `Ctrl + Z`  | Undoes your last action. The changes are committed to the undo stack every time you press the space bar, create / destroy a new line and when there is no activity after a certain period of time which can be used to capture points where you pause for thought or grab a coffee etc... |
+| `Ctrl + Y`  | Redoes your last action. The changes are committed to the undo stack every time you press the space bar, create / destroy a new line and when there is no activity after a certain period of time which can be used to capture points where you pause for thought or grab a coffee etc... |
+| `Ctrl + R`  | Allows replacing of occurances in the document. Uses the same keybindings as the search feature: <kbd>←</kbd> to move the cursor to the previous occurance of the query and <kbd>→</kbd> to move to the next occurance of the query. You can also press <kbd>Return</kbd> to carry out the replace action. To exit replace mode once you're finished, you can press <kbd>Esc</kbd>. You can also use <kbd>Space</kbd> to replace every instance in the document at once. Note: you can use regular expressions for search queries. |
+| `Ctrl + K`  | Opens the command line.  |
+| `Alt + Left`  | Navigates to the previous tab.  |
+| `Alt + Right`  | Navigates to the next tab.  |
+| `Ctrl + C`  | Copy text from document.  |
+| `Ctrl + V`  | Paste text from clipboard. Note this might be `Ctrl + Shift + V` on certain systems. |
+| `Ctrl + A`  | Select all text in the document.  |
+| `Up`  | Move the cursor up.  |
+| `Down`  | Move the cursor down.  |
+| `Left`  | Move the cursor left.  |
+| `Right`  | Move the cursor right.  |
+| `Shift + Up`  | Move the cursor up whilst selecting.  |
+| `Shift + Down`  | Move the cursor down whilst selecting.  |
+| `Shift + Left`  | Move the cursor left whilst selecting.  |
+| `Shift + Right`  | Move the cursor right whilst selecting.  |
+| `Ctrl + Up`  | Move to the top of the document.  |
+| `Ctrl + Down`  | Move to the bottom of the document.  |
+| `Ctrl + Left`  | Move to the previous word.  |
+| `Ctrl + Right`  | Move to the next word.  |
+| `Home`  | Go to the beginning of the current line.  |
+| `End`  | Go to the end of the current line.  |
+| `PageUp`  | Move one whole viewport up.  |
+| `PageDown`  | Move one whole viewport down.  |
+| `Alt + Up`  | Move the current line up one.  |
+| `Alt + Down`  | Move the current line down one.  |
+| `Ctrl + D`  | Delete the current line.  |
+| `Ctrl + W`  | A shortcut to quickly delete a word (the one to the left of the cursor).  |
 
 Feel free to play around with these command shortcuts to get familiar with them.
+
+You can also use the mouse to move between tabs and navigate to a part of the document.
 
 ## The Command Line
 

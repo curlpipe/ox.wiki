@@ -180,11 +180,39 @@ it can be set (for example) like `colors.error_fg = "black"`
 
 ---
 
+### Document Behaviour
+
+You can configure how many spaces tabs will be rendered as by setting the following:
+
+```lua
+document.tab_width = 4
+```
+
+You can configure after how long the editor will save your current actions and commit them to the event stack so that you can go back to the document state at that time. Let's say you want the document to group your previous actions and save them after 10 seconds of inactivity, you could do that like so:
+
+```lua
+document.undo_period = 10
+```
+
+You can configure the cursor behaviour. Cursor wrapping is where you hit the start or end of a line, and it moves to the previous or next line automatically if you try and move left / right out of bounds. It is enabled by default, but you can disable it as such:
+
+```lua
+document.wrap_cursor = false
+```
+
 ### Line Numbers
 
 You can enable or disable line numbers by setting `line_numbers.enabled`
 
 E.g. `line_numbers.enabled = false` disables line numbers, `line_numbers.enabled = true` enables line numbers
+
+You can also adjust the padding to the left and right of the line numbers if you're a fan of extra (or less) space:
+
+```lua
+-- Here are the defaults that ox uses (measured in space characters " ")
+line_numbers.padding_left = 1
+line_numbers.padding_right = 1
+```
 
 ### Status Line
 
@@ -230,6 +258,25 @@ To set the alignment mode, you can set the `status_line.alignment` variable as s
 status_line.alignment = "around"
 -- OR --
 status_line.alignment = "between"
+```
+
+### Tab Line
+
+You can enable the tab line using `tab_line.enabled`
+
+You can also adjust how each tab is formatted, similar to the status line above
+
+The values available to place in tab format are as follows:
+- `{file_name}` - The name of the file the tab represents
+- `{modified}` - Will show `[+]` if the file the tab represents differs from the file on the disk and will show nothing if not
+
+Using these values, you can set the format of how tabs appear using `tab_line.format`
+
+Below is an example configuration entry to have the tab line showing with each tab having just the file name and some spacing on each side:
+
+```lua
+tab_line.enabled = true
+tab_line.format = "  {file_name}  "
 ```
 
 ### Greeting Message
@@ -329,6 +376,12 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:show_help_message` | This command will show the in-editor help message | `editor:show_help_message()` which will show the help message |
 |  `editor:set_read_only` | This command will set the file's read only status  | `editor:set_read_only(true)` which will make the file that is currently open read only |
 |  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("py")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting |
+|  `editor:select_up` | This command will move the cursor up whilst selecting  | `editor:select_up()` which will move the cursor up whilst selecting |
+|  `editor:select_down` | This command will move the cursor down whilst selecting  | `editor:select_down()` which will move the cursor down whilst selecting |
+|  `editor:select_left` | This command will move the cursor left whilst selecting  | `editor:select_left()` which will move the cursor left whilst selecting |
+|  `editor:select_right` | This command will move the cursor right whilst selecting  | `editor:select_right()` which will move the cursor right whilst selecting |
+|  `editor:select_all` | This command will select all the text in the currently open document  | `editor:select_all()` which will select all the text in the currently open document |
+|  `editor:copy` | This command will copy the currently selected text  | `editor:copy()` which will copy the currently selected text |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
 |  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
 |  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
