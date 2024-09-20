@@ -31,6 +31,8 @@ You can change many aspects of Ox:
 - Status line contents and padding / alignment
 - Contents and visibility of the greeting message
 
+> Note: You can reload your configuration file whilst in the editor (if you are making changes) by opening the command line with <kbd>Ctrl</kbd> + <kbd>K</kbd> and typing `reload`
+
 ### Mouse
 
 This is enabled by default.
@@ -233,6 +235,10 @@ Anything between `{` and `}` is used to bring data from the editor and interpola
 The following options are available:
 
 - `{file_name}` - The name of the file that is currently open
+- `{icon}` - The icon of the file that is currently open (this will require nerd fonts to be installed)
+- `{path}` - The path of the file that is currently open (provided by user)
+- `{absolute_path}` - The absolute path to the file that is currently open
+- `{file_extension}` - The extension of the file that is currently open
 - `{modified}` - Will show `[+]` if the current file differs from the file on the disk and will show nothing if not
 - `{file_type}` - This shows the type of file i.e. `Rust` for files with the `rs` extension
 - `{cursor_y}` - The line the cursor is on
@@ -268,6 +274,10 @@ You can also adjust how each tab is formatted, similar to the status line above
 
 The values available to place in tab format are as follows:
 - `{file_name}` - The name of the file the tab represents
+- `{icon}` - The icon of the file the tab represents (this will require nerd fonts to be installed)
+- `{path}` - The path of the file the tab represents (provided by user)
+- `{absolute_path}` - The absolute path to the file the tab represents
+- `{file_extension}` - The extension of the file the tab represents
 - `{modified}` - Will show `[+]` if the file the tab represents differs from the file on the disk and will show nothing if not
 
 Using these values, you can set the format of how tabs appear using `tab_line.format`
@@ -318,6 +328,14 @@ If there is a feature you would like to integrate into Ox that doesn't currently
 As with the rest of the configuration, the language used is Lua and plug-ins are defined in the same configuration file (`~/.oxrc`)
 
 You can also use other people's plug-ins. See the `plugins` folder in the repository to see some pre-made plugins, including auto bracket pairs and automatic indentation. To enable these plug-ins, please see the `Plugin Distribution` section below.
+
+Here are a brief list of built-in plugins:
+- Pairs (to create a corresponding ending character for pairs of brackets or quotes)
+- Autoindentation (to automatically indent / dedent your code as you write it without you needing to press the tab key so much)
+- Pomodoro (to help you time your work and break time)
+    - Please note that to enable this plug-in, you will need to have `load_plugin("pomodoro.lua")` at the bottom of your config file and add `{pomodoro_show}` somewhere in your status line to show the state of the timer
+    - To activate the timer, run the command `pomodoro start`
+    - To deactivate the timer, run the command `pomodoro stop`
 
 ### Editor API
 
@@ -382,6 +400,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:select_right` | This command will move the cursor right whilst selecting  | `editor:select_right()` which will move the cursor right whilst selecting |
 |  `editor:select_all` | This command will select all the text in the currently open document  | `editor:select_all()` which will select all the text in the currently open document |
 |  `editor:copy` | This command will copy the currently selected text  | `editor:copy()` which will copy the currently selected text |
+|  `editor:reload_config` | This command will reload the config file for when you want to load in any changes | `editor:reload_config()` which will reload the configuration file |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
 |  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
 |  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
@@ -433,10 +452,11 @@ This would be a quick way to write HTML tags without having to repeat yourself a
 
 Now you've been able to understand how to write your plug-ins, we must go over how to start them when in the editor.
 
-There are two main ways to trigger plug-ins:
+There are three ways to trigger plug-ins:
 
 1. On key press
 2. When a command is run (by default, you can access the command line by using the key combination <kbd>Ctrl</kbd> + <kbd>K</kbd> and then typing in a command there)
+3. When rendering the status line
 
 #### Key Bindings
 
@@ -511,6 +531,22 @@ commands = {
 where we use the first argument as the first name and the second as the surname.
 
 E.g. `greet James Smith` would display `Nice to meet you, James Smith` to the console (here using both the first and second argument)
+
+#### On The Status Line
+
+In your plugin, if you were to write a function that returned a string, such as:
+
+```lua
+function show_pomodoro()
+    return "Time remaining: " .. pomodoro.time_left .. " minutes"
+end
+```
+
+then you would be able to put the return value of this function into the status line, by adding `{show_pomodoro}` in one of the parts of the status line.
+
+Now, every time the status line renders, it will call your lua function, take the string that was returned and then display on the status line.
+
+This makes your plug-ins feel just like a built-in feature!
 
 ### Distribution of Plug-ins
 
