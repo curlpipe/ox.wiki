@@ -321,6 +321,20 @@ The following options are available:
 
 NOTE: when using `{highlight_start}` or `{highlight_end}`, it is best practice to put these on their own line as not doing so can mess with the alignment of the greeting message.
 
+Just like status line, you can also have plug-ins output to the greeting message.
+
+### Help Message
+
+This can be toggled by default using the key binding <kbd>Ctrl</kbd> + <kbd>H</kbd>.
+
+Like the greeting message, you can get `help_message.enabled` to see if it is active and set it to a value
+to show or hide the greeting message.
+
+You can also modify the format through setting `help_message.format` to a string. All the options available in the
+greeting message are available here too.
+
+Just like status line and greeting message, you can also have plug-ins output to the greeting message.
+
 ## Plug-ins
 
 If there is a feature you would like to integrate into Ox that doesn't currently come as standard, then the plug-in API may allow you to implement this feature.
@@ -408,7 +422,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor.version` | This command will return the version of the editor  | `editor.version` which will return "0.4.3" if you're using version 0.4.3 of Ox |
 |  `editor.current_document_id` | This command will give the ID of the document that the user is currently looking at  | `editor.current_document_id` which will return `1` for example, if the user is looking at the second document open and `0` if the user is looking at the first one  |
 |  `editor.document_count` | This command will return the number of documents currently open  | `editor.document_count` which will return `5` if there are 5 documents currently open in the editor |
-|  `editor.help_visible` | This command will return true if the in-editor help message is showing, and false if not | `editor.help_visible` which will return false, for example, if the in-editor help message is hidden |
+|  `editor.pasting` | This command will return true if the editor is currently having text pasted into it  | `editor.pasting` will return true if the user is currently pasting something into the editor and vice versa for false |
 
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
 
