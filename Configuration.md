@@ -63,7 +63,25 @@ Colours in the ox configuration file can be of the following form:
 
 `"HEX CODE"` for hex codes (be sure to include the \#)
 
-`"COLOUR NAME"` for various colour names e.g. `red`, `green`, `darkblue`, `magenta` etc
+`"COLOUR NAME"` for various colour names, these are listed below
+
+- `black`
+- `darkgrey`
+- `red`
+- `darkred`
+- `green`
+- `darkgreen`
+- `yellow`
+- `darkyellow`
+- `blue`
+- `darkblue`
+- `magenta`
+- `darkmagenta`
+- `cyan`
+- `darkcyan`
+- `white`
+- `grey`
+- `transparent`
 
 ### Editor Colours
 
