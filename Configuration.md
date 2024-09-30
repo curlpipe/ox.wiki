@@ -226,6 +226,22 @@ You can configure how many spaces tabs will be rendered as by setting the follow
 document.tab_width = 4
 ```
 
+When you press the tab key, Ox could choose to insert spaces or tabs. Different programmers have different preferences here. You can state your preference as such:
+
+```lua
+document.indentation = "tabs"
+```
+
+or
+
+```lua
+document.indentation = "spaces"
+```
+
+`spaces` will insert `n` spaces where `n` is your tab_width (look above to find it)
+
+`tabs` is the default option
+
 You can configure after how long the editor will save your current actions and commit them to the event stack so that you can go back to the document state at that time. Let's say you want the document to group your previous actions and save them after 10 seconds of inactivity, you could do that like so:
 
 ```lua
