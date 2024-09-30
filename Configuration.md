@@ -79,6 +79,8 @@ Colours in the ox configuration file can be of the following form:
 
 `"HEX CODE"` for hex codes (be sure to include the \#)
 
+`INTEGER` for ANSI codes (make sure these are inclusively between 0 and 255) go [here](https://www.ditig.com/publications/256-colors-cheat-sheet) for a list of which colours correspond to which numbers
+
 `"COLOUR NAME"` for various colour names, these are listed below
 
 - `black`

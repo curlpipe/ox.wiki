@@ -4,7 +4,7 @@ If there is a feature you would like to integrate into Ox that doesn't currently
 
 As with the rest of the configuration, the language used is Lua and plug-ins are imported in the same configuration file (`~/.oxrc`)
 
-### Official Plug-ins
+# Official Plug-ins
 
 You can also use other people's plug-ins. 
 See the `plugins` folder in the repository to see some pre-made plugins, including auto bracket pairs and automatic indentation. 
@@ -17,8 +17,9 @@ Here are a brief list of official plugins:
     - Please note that to enable this plug-in, you will need to have `load_plugin("pomodoro.lua")` at the bottom of your config file and add `{pomodoro_show}` somewhere in your status line to show the state of the timer
     - To activate the timer, run the command `pomodoro start`
     - To deactivate the timer, run the command `pomodoro stop`
+- Update notification (to let you know when a new release is available)
 
-#### Built-in Plug-ins
+## Built-in Plug-ins
 
 Some of the above plug-ins are "built-in" which means that you don't actually need to install them as they come with the Ox binary as standard and are enabled.
 
@@ -30,7 +31,9 @@ At the bottom of your user configuration file, add `load_plugin("name_of_plugin.
 
 If you want to *disable* a built-in plug-in because you don't like the feature, just create a user configuration and *don't* include the `load_plugin` call for the plug-in you want to disable and ox will recognise your preference and not load it in.
 
-### Editor API
+# APIs
+
+## Editor API
 
 When writing plug-ins, you are very likely going to want to interact with the editor somehow, whether it's displaying a message to the user, or writing some text for them. The way to interact with the editor is through the API. There are a wide range of methods available for you to call, attached to an  `editor` table.
 
@@ -94,6 +97,10 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:select_all` | This command will select all the text in the currently open document  | `editor:select_all()` which will select all the text in the currently open document |
 |  `editor:copy` | This command will copy the currently selected text  | `editor:copy()` which will copy the currently selected text |
 |  `editor:reload_config` | This command will reload the config file for when you want to load in any changes | `editor:reload_config()` which will reload the configuration file |
+|  `editor:reload_plugins` | This command will reload the plugins for when you want to load in any changes | `editor:reload_plugins()` which will reload the plugins |
+|  `editor:rerender` | This command will force the editor to re-render its interface | `editor:rerender()` which will force a rerender |
+|  `editor:rerender_feedback_line` | This command will force the editor to re-render just the feedback line | `editor:rerender_feedback_line()` which will force a rerender on just the feedback line |
+|  `editor:rerender_status_line` | This command will force the editor to re-render just the status line | `editor:rerender_status_line()` which will force a rerender on just the status line |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
 |  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
 |  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
@@ -105,11 +112,82 @@ Here are all the commands that you can run that may come in handy:
 
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
 
+## Networking API
+
+You can make http get, post, put and delete requests from within your plug-ins.
+
+Every plug-in will have the `http` table available to it.
+
+Here is an example of a http get request that checks the version of the latest release of Ox
+
+```lua
+-- Get the contents of the latest Cargo.toml
+local cargo_latest = http.get("https://raw.githubusercontent.com/curlpipe/ox/refs/heads/master/Cargo.toml")
+-- Extract the version from the build file
+local version = cargo_latest:match("version%s*=%s*\"(%d+.%d+.%d+)\"")
+-- Display it to the user
+if version ~= nil then
+    editor:display_info("The latest version of Ox is: " .. version)
+end
+```
+
+In full, the available http method calls:
+
+- `http.get(url)`
+- `http.post(url, data)`
+- `http.put(url, data)`
+- `http.delete(url)`
+
+Under the hood, these call either `curl` or `powershell` depending on the operating system you're using.
+
+If you would like to force the use of a certain method, then you may override `http.backend` to either `powershell` or `curl`
+
+Make sure you have `curl` installed if you wish to use networking on Linux or macOS, although most of the time this binary is pre-installed.
+
+## Concurrency API
+
+There is a very very simple concurrency API included everywhere you write plug-ins.
+
+There are two functions you can make use of:
+
+- `after(delay, name)` - runs a function called "name" after delay seconds
+- `every(interval, name)` - runs a function called "name" every interval seconds
+
+Be warned - `name` must be a string referring to the name of a globally-available function.
+
+Also, if you make changes that will result in the interface itself updating - run `editor:rerender()` to tell the editor to rerender the UI and show any changes.
+
+You can also use `editor:rerender_status_line()` or `editor:rerender_feedback_line()` to speed up rendering (as it only rerenders a small part of the editor rather than the whole thing)
+
+Here is an example:
+
+```lua
+function hello()
+    editor:display_info("Hello!")
+    -- Rerender just the feedback line as this is the only part that will have changed
+    editor:rerender_feedback_line()
+end
+
+every(1, "hello")
+```
+
+this defines a function `hello` that is globally available, which will display hello in the status line, rerender the editor to show the new UI change. `hello` is called every second, essentially spamming "Hello!" into the status line.
+
+Another handy trick is this - if you want to run a function that doesn't lock up the entire editor, then you can use `after(0, name)`, which itself isn't blocking, however the function given as `name` will be run immediately.
+
+This should be enough to get lua code running in the background.
+
+## Other APIs
+
 Please note that you can use all APIs available in the standard library of Lua, e.g. shell commands.
 
-#### Examples of Plug-ins
+You can also access anything you would be able to access in the configuration file (in case you want your plug-in to modify settings)
 
-##### Displaying the date and time to the user in the editor
+Note that you will not be able to use external lua libraries without downloding the code for these libraries themselves. Therefore, if you're looking for certain functionality that is just not provided, then be sure to look above at the available APIs for if the functionality has already been implemented, and worst case, open an issue on github to request a certain feature to be provided to plug-ins.
+
+# Examples of Plug-ins
+
+## Displaying the date and time to the user in the editor
 
 ```lua
 handle = io.popen("date") -- run the "date" command to get the date and time
@@ -120,7 +198,7 @@ handle:close()
 editor:display_info("The date and time is currently: " .. date)
 ```
 
-##### Auto HTML tags
+## Auto HTML tags
 
 Here, we ask the user for their HTML tag name e.g. `body` or `h1` and then insert both the starting and ending tags for them to use
 
@@ -141,7 +219,7 @@ in their document (at the location of where the cursor currently is)
 
 This would be a quick way to write HTML tags without having to repeat yourself all the time
 
-### Running your plug-ins
+# Running your plug-ins
 
 Now you've been able to understand how to write your plug-ins, we must go over how to start them when in the editor.
 
@@ -151,9 +229,9 @@ There are three ways to trigger plug-ins:
 2. When a command is run (by default, you can access the command line by using the key combination <kbd>Ctrl</kbd> + <kbd>K</kbd> and then typing in a command there)
 3. When rendering the status line, greeting message or help message
 
-#### Key Bindings
+## Key Bindings
 
-##### The format of keys
+### The format of keys
 
 In the configuration file, key presses are represented with strings.
 
@@ -165,7 +243,7 @@ Here are some examples:
 - `ctrl_alt_s` - the control key is held down, then the alt key is held, then the s key is pressed
 - `esc` - the escape key is pressed
 
-##### Mapping key bindings to plug-ins
+### Mapping key bindings to plug-ins
 
 When the user presses a key, Ox will send that key press through to your configuration file. It will check in a table called `event_mapping` for a key combination corresponding to the key the user pressed and then run the function that was attached to that key combination.
 
@@ -185,7 +263,34 @@ in the default config file (in `config/.oxrc` in the repository) you can see a l
 
 You are free to use any key binding for whatever purpose you please.
 
-#### Custom Commands
+### Before vs After editor applies an event
+
+By default, when you bind a key in the event mapping, the function you provide will be executed **after** the editor has applied it's own edits.
+
+E.g. binding to the `a` key means that the code you provide to the event_mapping will inherit an editor state with the a already present. If you were to run `editor:get_line()` you would see that `a` in there already.
+
+This is not always ideal. For example, say you want to check the existing state of the document before any edits are applied so that you can run some code after the edit that takes into account the previous state of the document.
+
+To do this, you can use the `before:` syntax before the key you are binding to:
+
+```lua
+event_mapping["before:a"] = function()
+    -- Is there an a already in the document?
+    if editor:get_character() == "a" then
+        -- Yes, there is, delete it to avoid duplicate As
+        editor:remove_character_at(editor.cursor.x, editor.cursor.y)
+    end
+end
+```
+
+This code checks if there is an existing a in the document, and will remove it if there is (before the editor inserts its own `a` as per the user's key press)
+
+This is used heavily in the `pairs` plug-in because `pairs` needs to see if you're in a bracket pair when pressing backspace. 
+
+E.g. say our cursor is like this between two brackets: `(|)` if we press backspace, it'll look like this `|)`, by which point if we had bound a traditional non-`before:` event, 
+we would be missing that `(` that was just deleted, and would have absolutely no idea what was just deleted, hence we couldn't verify if we had just deleted the starting pair of a bracket pair, hence we wouldn't be able to tell to delete the corresponding end pair.
+
+## Custom Commands
 
 So, perhaps you don't want to run a plugin on a key press, or you would like your plug-in to act differently depending on what the user inputs. This can be done through custom commands.
 
@@ -225,7 +330,7 @@ where we use the first argument as the first name and the second as the surname.
 
 E.g. `greet James Smith` would display `Nice to meet you, James Smith` to the console (here using both the first and second argument)
 
-#### On The Status Line, Greeting Message or Help Message
+## On The Status Line, Greeting Message or Help Message
 
 In your plugin, if you were to write a function that returned a string, such as:
 
@@ -241,11 +346,32 @@ Now, every time the editor renders, it will call your lua function, take the str
 
 This makes your plug-ins feel just like a built-in feature!
 
-### Distribution of Plug-ins
+# Distribution of Plug-ins
 
 There may come a time where you want to distribute your plug-in or download someone else's plug-in.
 
-#### Downloading a Plug-in
+## Using the plug-in manager
+
+Ensure you have updated to at least Ox 0.6.3 to use the plug-in manager
+
+This is a very simple way to install and uninstall and check which plug-ins are installed.
+
+This can be accessed in the command line (<kbd>Ctrl</kbd> + <kbd>K</kbd>).
+
+Within the command line, you can use one of the following commands:
+
+- `plugin install [plugin name]` - install a plug-in (make sure you substitute the correct name of the plug-in in without the .lua extension)
+- `plugin uninstall [plugin name]` - uninstall a plug-in (make sure you substitute the correct name of the plug-in without the .lua extension)
+- `plugin status` - check which plug-ins are enabled
+
+Please open a pull request if you would like to add your own plug-in to Ox, add it to the `/plugins` folder at the root of the repository. This folder is where the plugin command gets the code from. By adding your plug-in to that folder, you add it to the plug-in manager within Ox.
+
+
+## Manual Method
+
+If the plug-in manager isn't working, you can use this method, which is essentially doing what the plug-in manager above will do for you.
+
+### Downloading a Plug-in
 
 You can see a list of plug-ins you might want to use in the `plugins` folder in the repository. This includes plug-ins such as auto bracket pairs (for quick editing) and auto indentation in code files.
 
@@ -257,7 +383,7 @@ Download all lua files and place them in your `~/.config/ox/` folder (on unix ba
 
 Then, in your configuration file, you can import plugins by using the `load_plugin` function, which takes as argument the file name of the plug-in e.g. `pomodoro.lua`: `load_plugin("pomodoro.lua")`.
 
-##### Example
+#### Example
 
 Say you want to install the `pairs.lua` plug-in, which is included in the `plugins` folder.
 
@@ -292,4 +418,3 @@ end
 
 To package a plug-in, simply take the lua files where you have written your plug-in and then you are free to distribute them on github or through other means where users can download and import them.
 
-Coming soon: an easy plug-in manager to speed up plug-in installation
