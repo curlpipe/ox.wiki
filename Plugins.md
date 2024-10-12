@@ -77,6 +77,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:quit` | This command will quit the current document (and the whole editor if all documents are quit out of)  | `editor:quit()` which will close the current document (and the whole editor if all documents have been closed)  |
 |  `editor:undo` | This command will trigger an undo action  | `editor:undo()` which will undo the last change the user made  |
 |  `editor:redo` | This command will trigger a redo action  | `editor:redo()` which will redo the last change the user made  |
+|  `editor:commit` | This command will create a snapshot to restore to on undo/redo | `editor:commit()` which will commit changes to the event stack  |
 |  `editor:search` | This command will trigger the search wizard  | `editor:search()` which will ask the user for what they wish to search for and move the cursor along all matches  |
 |  `editor:replace` | This command will open the replace wizard  | `editor:replace()` which will ask the user what they want to replace and what to replace with, and then provide options to replace certain instances or all instances  |
 |  `editor:get_character` | This command will get the character that the cursor is currently over  | `editor:get_character()` which will return `e`, for example, if the cursor in the editor is next to the letter `e` in the document |
@@ -89,7 +90,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:hide_help_message` | This command will hide the in-editor help message  | `editor:hide_help_message()` which will hide the help message |
 |  `editor:show_help_message` | This command will show the in-editor help message | `editor:show_help_message()` which will show the help message |
 |  `editor:set_read_only` | This command will set the file's read only status  | `editor:set_read_only(true)` which will make the file that is currently open read only |
-|  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("py")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting |
+|  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("Python")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting. Note the argument is the file type name in version 0.6.6 and up, and the file extension (e.g. `py`) in lower versions |
 |  `editor:select_up` | This command will move the cursor up whilst selecting  | `editor:select_up()` which will move the cursor up whilst selecting |
 |  `editor:select_down` | This command will move the cursor down whilst selecting  | `editor:select_down()` which will move the cursor down whilst selecting |
 |  `editor:select_left` | This command will move the cursor left whilst selecting  | `editor:select_left()` which will move the cursor left whilst selecting |

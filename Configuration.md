@@ -387,6 +387,61 @@ greeting message are available here too.
 
 Just like status line and greeting message, you can also have plug-ins output to the greeting message.
 
+## File Types
+
+### Adding support for languages and file formats
+
+You can add support for certain file types. 
+
+Let's say we had a language called `Psi`. We know a file is of type psi if:
+- The file extension is `.psi`
+- Files with `// filetype:psi` on the first line are files written in the Psi language
+- Files named `.psiconf` are also a file written in psi, despite not having a `.psi` extension
+
+Currently, when we open psi files in Ox, Ox shows `Unknown`, doesn't have any syntax highlighting and shows a genric icon.
+
+This is not ideal, but luckily there is infrastructure to have Ox recognise files based on the criteria listed above.
+
+In your config file, you can do the following (for example):
+
+```lua
+-- Create a new file type named "Psi"
+file_types["Psi"] = {
+    -- Icons shown on the tab line / status line (if {icon} is present in the formatting of these lines)
+    icon = "Ψ ",
+    -- Files with the extension .psi are psi files
+    extensions = {"psi"},
+    -- Files called ".psiconf" are psi files
+    files = {".psiconf"},
+    -- Files that begin with a line "// filetype:psi" are psi files (strings use regex, here, I allow for whitespace)
+    modeline = {"\\s*//\\s*filetype:psi"},
+}
+```
+
+now you will be able to open psi files, and Ox will show the correct icon, file type name and, if you were to have it defined, the correct syntax highlighting (see the `Syntax Highlighting Rules` section below on how to create custom syntax highlighting rules).
+
+### Modifying existing file types
+
+There are some file types supported by default, these are:
+
+`ABAP`, `Ada`, `AutoHotkey`, `AppleScript`, `Arc`, `ASP`, `ActionScript`, `AGS Script`, `Assembly`, `Awk`, `Batch`, `Brainfuck`, `C`, `CMake`, `Cobol`, `Java`, `Clojure`, `CoffeeScript`, `Crystal`, `Cuda`, `C++`, `C#`, `CSS`, `CSV`, `D`, `Dart`, `Diff`, `Dockerfile`, `Elixr`, `Elm`, `Emacs Lisp`, `ERB`, `Erlang`, `F#`, `FORTRAN`, `Fish`, `Forth`, `ANTLR`, `GDScript`, `GLSL`, `Gnuplot`, `Go`, `Groovy`, `HLSL`, `C Header`, `Haml`, `Handlebars`, `Haskell`, `C++ Header`, `HTML`, `INI`, `Arduino`, `J`, `JSON`, `JSX`, `JavaScript`, `Julia`, `Kotlin`, `LLVM`, `Lex`, `Lua`, `LiveScript`, `LOLCODE`, `Common Lisp`, `Log file`, `M4`, `Groff`, `Matlab`, `Objective-C`, `OCaml`, `Makefile`, `Markdown`, `Nix`, `NumPy`, `OpenCL`, `PHP`, `Pascal`, `Perl`, `PowerShell`, `Prolog`, `Python`, `Cython`, `R`, `reStructuredText`, `Racket`, `Ruby`, `Rust`, `Shell`, `SCSS`, `SQL`, `Sass`, `Scala`, `Scheme`, `Smalltalk`, `Swift`, `TOML`, `Tcl`, `TeX`, `TypeScript`, `Plain Text`, `Vala`, `Visual Basic`, `Vue`, `Logos`, `XML`, `Yacc`, `Yaml`, `Bison`, `Zsh`
+
+Keep a note of these names if you want to modify certain aspects of the language. See the example directly below.
+
+By default, the icon shown for the Python programming language is the python logo (see `Status Line` above to enable icons).
+
+However, let's say that instead, we wanted to have the logo be of a snake.
+
+You can do that as follows:
+
+```lua
+file_types["Python"].icon = "[snake icon]"
+```
+
+where you'd replace `[snake icon]` with the nerd font snake icon. See https://www.nerdfonts.com/cheat-sheet for a list of all icons available within nerd fonts, and make sure you have them installed in order to use them.
+
+Now, whenever you open python files, the icon will be a snake icon instead of the default logo.
+
 ## Syntax Highlighting Configuration
 
 ### Theme
@@ -479,10 +534,10 @@ where
 - `END_PATTERN` is the pattern you want to end the token with e.g. `*/` for multiline comments
 - `ESCAPE` is true if you want to be able to escape the end pattern, and false if not e.g. `"here is a quote: \" but the string continues"`
 
-To attach these tokens you've made to the syntax highlighter, you must use the `syntax:new` method, which uses the following syntax: `syntax:new(FILE_EXTENSIONS, RULES)`
+To attach these tokens you've made to the syntax highlighter, you must use the `syntax:new` method, which uses the following syntax: `syntax:new(FILE_TYPE_NAME, RULES)`
 
 where
-- `FILE_EXTENSIONS` is a list of file extensions that will trigger this syntax highlighting e.g. `{"c", "h"}` if you're writing syntax highlighting rules for C files, which have `.c` and `.h` extensions.
+- `FILE_TYPE_NAME` is the name of the file type that will be associated with this syntax highlighting. By default, ox has built-in file types, which you can view above in the file types section.
 - `RULES` is a list of rules that you would have defined (using the `keyword` and `bounded` methods)
 
 ### Examples
@@ -491,8 +546,8 @@ Now it's time to bring it all together with an example, where we write very basi
 
 ```lua
 syntax:new(
-    -- File extensions of python files can be .py or .pyw
-    {"py", "pyw"},
+    -- Give the file type name we want this syntax to have
+    "Python",
     -- Now let's define some rules
     {
         -- Adding in tokens of type keyword to highlight keywords in the language
