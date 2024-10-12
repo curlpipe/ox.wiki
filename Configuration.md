@@ -442,6 +442,14 @@ where you'd replace `[snake icon]` with the nerd font snake icon. See https://ww
 
 Now, whenever you open python files, the icon will be a snake icon instead of the default logo.
 
+You can also do things like add additional extensions for python files to be recognised by, say you wanted `pyw` files to be recognised as python files (bear in mind, it already does this by default, so this is for demonstration purposes):
+
+```lua
+table.insert(file_types["Python"].extensions, "pyw")
+```
+
+You can also do this if you want to add additional modeline magic or file names that will trigger a certain file type.
+
 ## Syntax Highlighting Configuration
 
 ### Theme
