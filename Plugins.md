@@ -19,6 +19,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 - [Typing Speed](#typing-speed)
 - [Todo Lists](#todo-lists)
 - [Discord RPC](#discord-rpc)
+- [Emmet](#emmet)
 
 ## Pairs
 
