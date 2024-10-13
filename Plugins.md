@@ -272,6 +272,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:commit` | This command will create a snapshot to restore to on undo/redo | `editor:commit()` which will commit changes to the event stack  |
 |  `editor:search` | This command will trigger the search wizard  | `editor:search()` which will ask the user for what they wish to search for and move the cursor along all matches  |
 |  `editor:replace` | This command will open the replace wizard  | `editor:replace()` which will ask the user what they want to replace and what to replace with, and then provide options to replace certain instances or all instances  |
+|  `editor:get` | This command will get the entire contents of the file  | `editor:get()` which will get the entire contents of the currently opened document |
 |  `editor:get_character` | This command will get the character that the cursor is currently over  | `editor:get_character()` which will return `e`, for example, if the cursor in the editor is next to the letter `e` in the document |
 |  `editor:get_character_at` | This command will get a character at a certain location within the document  | `editor:get_character_at(3, 1)` which will get the 3rd character on the first line |
 |  `editor:get_line` | This command will get the line the cursor is currently on in the document  | `editor:get_line()` which will get line 2, for example, if the cursor in the document is currently at line 2 |
