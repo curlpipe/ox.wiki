@@ -263,6 +263,9 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:rerender_feedback_line` | This command will force the editor to re-render just the feedback line | `editor:rerender_feedback_line()` which will force a rerender on just the feedback line |
 |  `editor:rerender_status_line` | This command will force the editor to re-render just the status line | `editor:rerender_status_line()` which will force a rerender on just the status line |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
+|  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
+|  `editor.file_extension` | This command will return the extension of the file currently open  | `editor.file_extension` which will return the extension of the file that is currently being looked at |
+|  `editor.file_path` | This command will return the path of the file currently open  | `editor.file_path` which will return the path of the file that is currently being looked at |
 |  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
 |  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
 |  `editor.document_type` | This command will return the type of document you're looking at  | `editor.document_type` which will return "Python", for example, if you are looking at a `.py` file |
