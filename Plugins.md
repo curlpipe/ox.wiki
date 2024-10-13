@@ -156,7 +156,11 @@ Coming soon (0.6.7)
 Coming soon (0.6.7)
 
 ## Discord RPC
-Coming soon (0.6.7)
+
+Make sure this setting is enabled for your discord account.
+
+![image](https://github.com/user-attachments/assets/55491531-c852-47f3-9bfb-988e7aa48aa0)
+
 
 ## Built-in Plug-ins
 
