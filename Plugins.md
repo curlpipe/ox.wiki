@@ -20,6 +20,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 - [Todo Lists](#todo-lists)
 - [Discord RPC](#discord-rpc)
 - [Emmet](#emmet)
+- [Live HTML](#live-html)
 
 ## Pairs
 
@@ -148,8 +149,33 @@ If you put your cursor over one of the lines, and press <kbd>Ctrl</kbd> + <kbd>E
 
 If you change the state of a todo, it will also show you the statistics on how many todos you have done at the bottom of the editor.
 
-## HTML Live Reload
-Coming soon (0.6.7)
+## Live HTML
+
+If you find yourself writing a lot of web pages, then this plug-in will help you visualise your changes instantly, as soon as you type them.
+
+Install:
+
+Run the command `plugin install live_html`
+
+You will also need a browser installed, along with Python and the `flask` module, which can be installed through the command `pip install Flask`
+
+Uninstall:
+
+Run the command `plugin uninstall live_html`
+
+You can also uninstall python and the `flask` module if you would like to
+
+Usage:
+
+To use this plug-in, open up the file that is the entry point of your application e.g. `index.html` and then run the command `html start`.
+
+By default, you will be able to see your website by navigating to `localhost:5000` in your browser.
+
+To stop the HTML live server, run the command `html stop`.
+
+When you close the editor, the HTML server will automatically stop for you.
+
+Every time an event happens and the entry point file has changed, all browsers currently on `localhost:5000` will reload the page
 
 ## Emmet
 
