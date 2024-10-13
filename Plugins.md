@@ -124,7 +124,7 @@ status_line:add_part(" {typing_speed_show} ")
 
 ## Todo Lists
 
-![image](https://github.com/user-attachments/assets/025dbdbc-3988-45d7-96dc-fdb10736f21a)
+<img width="500px" src="https://github.com/user-attachments/assets/025dbdbc-3988-45d7-96dc-fdb10736f21a"></img>
 
 A plug-in that adds support for todo files.
 
@@ -450,6 +450,16 @@ This is used heavily in the `pairs` plug-in because `pairs` needs to see if you'
 
 E.g. say our cursor is like this between two brackets: `(|)` if we press backspace, it'll look like this `|)`, by which point if we had bound a traditional non-`before:` event, 
 we would be missing that `(` that was just deleted, and would have absolutely no idea what was just deleted, hence we couldn't verify if we had just deleted the starting pair of a bracket pair, hence we wouldn't be able to tell to delete the corresponding end pair.
+
+## Additional Events
+
+You can also bind an event for when the editor exits. This is useful for any cleanup your plug-in needs to do.
+
+```lua
+event_mapping["exit"] = function()
+    -- Run code when the editor exits
+end
+```
 
 ## Custom Commands
 
