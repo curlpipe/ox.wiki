@@ -18,6 +18,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 - [Update Notification](#update-notification)
 - [Typing Speed](#typing-speed)
 - [Todo Lists](#todo-lists)
+- [Discord RPC](#discord-rpc)
 
 ## Pairs
 
@@ -157,9 +158,25 @@ Coming soon (0.6.7)
 
 ## Discord RPC
 
-Make sure this setting is enabled for your discord account.
+![image](https://github.com/user-attachments/assets/313bedb8-7a3a-45e9-a962-b5a4d7f9fc38)
 
-![image](https://github.com/user-attachments/assets/55491531-c852-47f3-9bfb-988e7aa48aa0)
+A plug-in that shows your Ox activity to other discord users.
+
+Install:
+
+Make sure this setting is enabled for your Discord account.
+
+<img width="600px" src="https://github.com/user-attachments/assets/55491531-c852-47f3-9bfb-988e7aa48aa0"></img>
+
+Run the command `plugin install discord_rpc`
+
+After this, you should also make sure you have [Python](https://python.org) installed and the [discordrpc](https://github.com/Senophyx/Discord-RPC) module installed or the plug-in will not work.
+
+Uninstall:
+
+Run the command `plugin uninstall discord_rpc`
+
+You can also uninstall python / the `discordrpc` module if you would like.
 
 
 ## Built-in Plug-ins
