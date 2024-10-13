@@ -535,3 +535,4 @@ end
 
 To package a plug-in, simply take the lua files where you have written your plug-in and then you are free to distribute them on github or through other means where users can download and import them.
 
+If you want to add it to the plug-in manager (so that users can install your plug-in by simply running the command `plugin install [your plugin name]` then please feel free to create a pull request with your plug-in lua code in the `plugins` directory in the Ox repository)
