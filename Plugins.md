@@ -121,7 +121,29 @@ status_line:add_part(" {typing_speed_show} ")
 ```
 
 ## Todo Lists
-Coming soon (0.6.7)
+
+![image](https://github.com/user-attachments/assets/025dbdbc-3988-45d7-96dc-fdb10736f21a)
+
+A plug-in that adds support for todo files.
+
+To install: run the command `plugin install todo`
+
+To uninstall: run the command `plugin uninstall todo`
+
+Usage:
+
+Todo files have the extension `.todo`.
+
+They are formatted like so:
+
+```
+- [ ] This task is not done
+- [X] This task is completed
+```
+
+If you put your cursor over one of the lines, and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> you can change a todo from done to not done (and vice versa).
+
+If you change the state of a todo, it will also show you the statistics on how many todos you have done at the bottom of the editor.
 
 ## HTML Live Reload
 Coming soon (0.6.7)
