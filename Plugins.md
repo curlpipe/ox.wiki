@@ -161,6 +161,8 @@ Run the command `plugin install emmet`
 
 You need to have python and the `py-emmet` library installed. You can install the `py-emmet` library through the command `pip install py-emmet`.
 
+You also need the `autoindent` plug-in installed and enabled so that it can correctly provide indented expanded code. Run `plugin install autoindent` to ensure that it is enabled
+
 Uninstall:
 
 Run the command `plugin uninstall emmet`
