@@ -151,7 +151,34 @@ If you change the state of a todo, it will also show you the statistics on how m
 Coming soon (0.6.7)
 
 ## Emmet
-Coming soon (0.6.7)
+
+This is a plug-in that will help you in web development through the [Emmet](https://emmet.io/) library.
+
+Install:
+
+Run the command `plugin install emmet`
+
+You need to have python and the `py-emmet` library installed. You can install the `py-emmet` library through the command `pip install py-emmet`.
+
+Uninstall:
+
+Run the command `plugin uninstall emmet`
+
+You can then uninstall python or the `py-emmet` module if you desire.
+
+Usage:
+
+E.g. if you type `ul>li*5`, you can use the key binding <kbd>Ctrl</kbd> + <kbd>M</kbd> to activate the emmet plug-in, which will look on the line the cursor is on, take it as emmet code and then expand and insert the expanded HTML as 
+
+```html
+<ul>
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+	<li></li>
+</ul>
+```
 
 ## Git
 Coming soon (0.6.7)
