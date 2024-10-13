@@ -17,6 +17,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 - [Pomodoro Timer](#pomodoro)
 - [Update Notification](#update-notification)
 - [Typing Speed](#typing-speed)
+- [Todo Lists](#todo-lists)
 
 ## Pairs
 
