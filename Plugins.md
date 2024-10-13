@@ -6,18 +6,134 @@ As with the rest of the configuration, the language used is Lua and plug-ins are
 
 # Official Plug-ins
 
-You can also use other people's plug-ins. 
+You can also use other people's plug-ins as well as making your own.
 See the `plugins` folder in the repository to see some pre-made plugins, including auto bracket pairs and automatic indentation. 
 To enable these plug-ins, please see the `Plugin Distribution` section below.
 
-Here are a brief list of official plugins:
-- Pairs (to create a corresponding ending character for pairs of brackets or quotes)
-- Autoindentation (to automatically indent / dedent your code as you write it without you needing to press the tab key so much)
-- Pomodoro (to help you time your work and break time)
-    - Please note that to enable this plug-in, you will need to have `load_plugin("pomodoro.lua")` at the bottom of your config file and add `{pomodoro_show}` somewhere in your status line to show the state of the timer
-    - To activate the timer, run the command `pomodoro start`
-    - To deactivate the timer, run the command `pomodoro stop`
-- Update notification (to let you know when a new release is available)
+The below sub-sections outline the available plug-ins and how to enable them and use them
+
+- [Pairs](#pairs)
+- [Autoindent](#autoindent)
+- [Pomodoro Timer](#pomodoro)
+- [Update Notification](#update-notification)
+- [Typing Speed](#typing-speed)
+
+## Pairs
+
+Helps you out when programming by inserting and deleting bracket or quote pairs automatically. For example, if you type `(` it will automatically insert a `)` after the cursor so that you can immediately start typing between the brackets. You can also insert a space whilst inside a pair to space both of them out e.g. `(|)` becomes `( | )` (the cursor is shown as `|`)
+
+:ballot_box_with_check:  Enabled by default
+
+You can install your own local copy in `~/.config/ox` by running the command `plugin install pairs` and then entering `y` at the prompt asking to reinstall.
+
+You can also disable and uninstall it by running `plugin uninstall pairs`.
+
+## Autoindent
+
+Helps you out when dealing with indentation, it will detect language-specific indicators of when an indent / decent is required, and it will also correct any indentation when you move lines up and down. Another feature is being able to expand brackets nicely, demonstrated below:
+
+```
+{|}
+```
+
+becomes 
+
+```
+{
+    |
+}
+```
+
+when the return key is pressed between two brackets
+
+:ballot_box_with_check:  Enabled by default
+
+You can install your own local copy in `~/.config/ox` by running the command `plugin install autoindent` and then entering `y` at the prompt asking to reinstall.
+
+You can also disable and uninstall it by running `plugin uninstall autoindent`.
+
+## Pomodoro
+
+![image](https://github.com/user-attachments/assets/8a71c00c-af91-4e6e-9ce8-863964a6d36b)
+
+This is a simple Pomodoro timer that can be used to break up your work with breaks. It uses the default 25 minute work followed by 5 minute break format, but can be modified using the parameters at the top of the `~/.config/ox/pomodoro.lua` file.
+
+:x: Not installed by default
+
+To install: run the command `plugin install pomodoro`
+
+To uninstall: run the command `plugin uninstall pomodoro`
+
+Usage:
+
+The first thing you want to do is add the output of the pomodoro somewhere in your editor (it is recommended to put it in the status line)
+
+To do this, go to your `.oxrc` file and in your status line configuration section, add `{pomodoro_show}` to a part of your status line.
+
+E.g. `status_line:add_part(" {file_name}  |  {pomodoro_show} ")` will render the file name of the file currently in view and will show the output of the pomodoro timer to the right.
+
+You may need to restart Ox for it all to work correctly
+
+Once everything is up and running, you should now see `No Pomodoro Active`
+
+To start the pomodoro timer, run the command `pomodoro start`
+
+To end the pomodoro timer, run the command `pomodoro stop`
+
+## Update Notification
+
+![image](https://github.com/user-attachments/assets/5715b428-b15f-451b-955a-0fd5592602cd)
+
+This is a very simple plug-in that will notify you if your currently installed Ox version differs from the latest one
+
+This plug-in uses networking so will require `curl` on UNIX systems and PowerShell networking on Windows systems.
+
+To install: run the command `plugin install update_notification`
+
+To uninstall: run the command `plugin uninstall update_notification`
+
+## Typing Speed
+
+![image](https://github.com/user-attachments/assets/5c434adb-ddb1-4f52-8d91-62e0ea8aeedd)
+
+A plug-in to track how fast you are typing.
+
+It will use how quickly you press the space bar.
+
+It is limited in accuracy due to Lua's limited date and time API, which only allows measurement of seconds, but it will be roughly correct.
+
+To install: run the command `plugin install typing_speed`
+
+To uninstall: run the command `plugin uninstall typing_speed`
+
+Usage:
+
+You will need to add it somewhere to the editor
+
+You can do this in the greeting message, help message, status line or even the tab line.
+
+To do this, simply add in `{typing_speed_show}` into the format strings of any of the lines / messages in your `.oxrc` file.
+
+E.g.
+
+```
+status_line:add_part(" {typing_speed_show} ")
+```
+
+## Todo Lists
+Coming soon (0.6.7)
+
+## HTML Live Reload
+Coming soon (0.6.7)
+
+## Emmet
+Coming soon (0.6.7)
+
+## Git
+Coming soon (0.6.7)
+
+## Discord RPC
+Coming soon (0.6.7)
 
 ## Built-in Plug-ins
 
