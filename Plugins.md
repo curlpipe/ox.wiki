@@ -170,13 +170,15 @@ Make sure this setting is enabled for your Discord account.
 
 Run the command `plugin install discord_rpc`
 
-After this, you should also make sure you have [Python](https://python.org) installed and the [discordrpc](https://github.com/Senophyx/Discord-RPC) module installed or the plug-in will not work.
+After this, you should also make sure you have [Python](https://python.org) installed and the [discord-rpc](https://github.com/Senophyx/Discord-RPC) module installed or the plug-in will not work.
+
+You can install the discord-rpc module through the command `pip install discord-rpc`
 
 Uninstall:
 
 Run the command `plugin uninstall discord_rpc`
 
-You can also uninstall python / the `discordrpc` module if you would like.
+You can also uninstall python / the `discord-rpc` module if you would like.
 
 
 ## Built-in Plug-ins
