@@ -21,6 +21,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 - [Discord RPC](#discord-rpc)
 - [Emmet](#emmet)
 - [Live HTML](#live-html)
+- [Git](#git)
 
 ## Pairs
 
@@ -210,7 +211,51 @@ E.g. if you type `ul>li*5`, you can use the key binding <kbd>Ctrl</kbd> + <kbd>M
 ```
 
 ## Git
-Coming soon (0.6.7)
+
+![image](https://github.com/user-attachments/assets/528e2012-0a78-4bc7-9e51-e1329c7e0f7c)
+
+![image](https://github.com/user-attachments/assets/95389286-4967-4758-916d-e5c501208d93)
+
+
+
+A plug-in that will help you interact with git without needing to leave the editor
+
+It features the following features:
+- See and change the current branch
+- See which files are staged or modified, and stage/unstage them
+- Create commits
+- Push and pull changes
+- View diffs
+
+Install:
+
+Make sure you have git installed and accessible on the command line. Then you can run the command `plugin install git`
+
+Uninstall:
+
+Run the command `plugin uninstall git` and then you can uninstall git if you'd like.
+
+Usage:
+
+This is a complicated plug-in and there are multiple commands and additions you can put in.
+
+This plug-in provides `{git_branch}` and `{git_status}` for your status line / tab line.
+
+My personal recommendation is to add `{git_status}` to your tab line to see which files are staged / modified. Also add `{git_branch}` to your status line see the current branch you're on.
+
+As for the commands that you can use:
+
+- `git add all` - Stage all files
+- `git add` - Stage currently open file
+- `git rm all` - Unstage all files
+- `git rm` - Unstage currently open file
+- `git diff all` - View the diff before all files in the repository
+- `git diff` - View the diff in this file in particular
+- `git stat all` - View the overall statistics of the changes in the repository
+- `git stat` - View the statistics of the changes of the currently open file
+- `git commit` - Create a commit
+- `git push` - Push local commits upstream
+- `git pull` - Pull commits from upstream
 
 ## Discord RPC
 
@@ -235,7 +280,6 @@ Uninstall:
 Run the command `plugin uninstall discord_rpc`
 
 You can also uninstall python / the `discord-rpc` module if you would like.
-
 
 ## Built-in Plug-ins
 
