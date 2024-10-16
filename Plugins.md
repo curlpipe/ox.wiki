@@ -241,7 +241,16 @@ This plug-in provides `{git_branch}` and `{git_status}` for your status line / t
 
 My personal recommendation is to add `{git_status}` to your tab line to see which files are staged / modified. Also add `{git_branch}` to your status line see the current branch you're on.
 
-By default, the git plug-in will not use nerd font icons. If you want to enable these, add the line `git.icons = true` **underneath** the `load_plugin("git.lua")` in your configuration file.
+By default, the git plug-in will not use nerd font icons. If you want to enable these, edit the `git.lua` file where your extensions are (`~/.config/ox/git.lua` on UNIX based systems, `~/ox/git.lua` on windows where `~` is the root of your user home directory).
+
+Set `icons = true` in the following table and save your file changes:
+
+```lua
+git = {
+    status = {},
+    icons = false, -- change this to true to enable icons
+}
+```
 
 As for the commands that you can use:
 
