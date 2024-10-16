@@ -374,6 +374,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:rerender` | This command will force the editor to re-render its interface | `editor:rerender()` which will force a rerender |
 |  `editor:rerender_feedback_line` | This command will force the editor to re-render just the feedback line | `editor:rerender_feedback_line()` which will force a rerender on just the feedback line |
 |  `editor:rerender_status_line` | This command will force the editor to re-render just the status line | `editor:rerender_status_line()` which will force a rerender on just the status line |
+|  `editor:reset_terminal` | This command will reset the terminal to ensure that everything works correctly after another TUI program hijacks the terminal.  | `editor:reset_terminal()` which resets the terminal |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
 |  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
 |  `editor.file_extension` | This command will return the extension of the file currently open  | `editor.file_extension` which will return the extension of the file that is currently being looked at |
