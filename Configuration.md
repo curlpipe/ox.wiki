@@ -68,6 +68,15 @@ You can disable it by including the following line:
 terminal.mouse_enabled = false
 ```
 
+#### Scrolling Sensitivity
+
+By default, the editor will scroll one line at a time, this might not be sensitive enough for some user's preference, but there is an option that allows scrolling by any number of lines:
+
+```lua
+terminal.scroll_amount = 2
+```
+
+The above will have the editor scroll by 2 lines with each scroll, doubling the sensitivity.
 
 ### Format of Colours
 
