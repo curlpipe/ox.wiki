@@ -247,8 +247,8 @@ As for the commands that you can use:
 
 - `git add all` - Stage all files
 - `git add` - Stage currently open file
-- `git rm all` - Unstage all files
-- `git rm` - Unstage currently open file
+- `git reset all` - Unstage all files
+- `git reset` - Unstage currently open file
 - `git diff all` - View the diff before all files in the repository
 - `git diff` - View the diff in this file in particular
 - `git stat all` - View the overall statistics of the changes in the repository
