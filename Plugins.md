@@ -216,8 +216,6 @@ E.g. if you type `ul>li*5`, you can use the key binding <kbd>Ctrl</kbd> + <kbd>M
 
 ![image](https://github.com/user-attachments/assets/95389286-4967-4758-916d-e5c501208d93)
 
-
-
 A plug-in that will help you interact with git without needing to leave the editor
 
 It features the following features:
@@ -242,6 +240,8 @@ This is a complicated plug-in and there are multiple commands and additions you 
 This plug-in provides `{git_branch}` and `{git_status}` for your status line / tab line.
 
 My personal recommendation is to add `{git_status}` to your tab line to see which files are staged / modified. Also add `{git_branch}` to your status line see the current branch you're on.
+
+By default, the git plug-in will not use nerd font icons. If you want to enable these, add the line `git.icons = true` **underneath** the `load_plugin("git.lua")` in your configuration file.
 
 As for the commands that you can use:
 
