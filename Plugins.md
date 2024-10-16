@@ -453,9 +453,40 @@ Another handy trick is this - if you want to run a function that doesn't lock up
 
 This should be enough to get lua code running in the background.
 
+## Shell API
+
+If you want to run shell commands, it is highly recommended that you use the shell API. This API allows for cross-platform commands and it silences commands so they don't mess around with the editor's rendering. This API is built 100% in Lua, it's just a wrapper around Lua's built-in `os.execute` and `io.popen` methods.
+
+There are two basic methods available to all plug-ins:
+
+- `shell:run(command)` - this will run the command given as a parameter, and return the exit code (`0` if successful)
+- `shell:output(command)` - this will run the command given as a parameter, and return a string of the resulting stdout and stderr
+
+Using these two commands, you can cover 90% of what you'd want to do with shell commands
+
+You can also make use of forked processes and have them run alongside the editor without locking up the editor itself.
+
+There are two main commands here:
+
+- `shell:spawn(command)` - this will run the command given as a parameter, fork off the process and return the PID of the process (store this PID in a variable if you want to kill the process at a later time)
+- `shell:kill(pid)` - this will kill the process spawned by the `shell:spawn` command.
+
+Here is an example:
+
+```
+-- Run an external script
+local process = shell:spawn("some_script.sh")
+
+-- Kill the external script when the user presses ctrl + shift + k
+event_mapping["ctrl_shift_k"] = function()
+    shell:kill(process)
+end
+
+```
+
 ## Other APIs
 
-Please note that you can use all APIs available in the standard library of Lua, e.g. shell commands.
+Please note that you can use all APIs available in the standard library of Lua, e.g. array manipulation / os interaction
 
 You can also access anything you would be able to access in the configuration file (in case you want your plug-in to modify settings)
 
