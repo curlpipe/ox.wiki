@@ -496,12 +496,12 @@ Note that you will not be able to use external lua libraries without downloding 
 ## Displaying the date and time to the user in the editor
 
 ```lua
-handle = io.popen("date") -- run the "date" command to get the date and time
-date = handle:read("*a") -- read the result of the command
-handle:close()
+local date = shell:output("date") -- run the "date" command to get the date and time
 
 -- Now display to the user the date and time
 editor:display_info("The date and time is currently: " .. date)
+
+-- Alternatively, you could use Lua's standard library `os.date()`
 ```
 
 ## Auto HTML tags
