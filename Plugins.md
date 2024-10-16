@@ -473,7 +473,7 @@ There are two main commands here:
 
 Here is an example:
 
-```
+```lua
 -- Run an external script
 local process = shell:spawn("some_script.sh")
 
@@ -481,7 +481,6 @@ local process = shell:spawn("some_script.sh")
 event_mapping["ctrl_shift_k"] = function()
     shell:kill(process)
 end
-
 ```
 
 ## Other APIs
