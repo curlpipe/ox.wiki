@@ -265,6 +265,7 @@ As for the commands that you can use:
 - `git commit` - Create a commit
 - `git push` - Push local commits upstream
 - `git pull` - Pull commits from upstream
+- `git checkout [branch name]` - Switch to a different branch
 
 ## Discord RPC
 
