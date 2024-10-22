@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 If there is a feature you would like to integrate into Ox that doesn't currently come as standard, then the plug-in API may allow you to implement this feature.
 
