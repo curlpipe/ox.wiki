@@ -283,9 +283,16 @@ A status line is made up of "parts" these are groups of information.
 
 For example, if you want some of the status line on the left (e.g. file name, file type) and some of the status line on the right (e.g. cursor position), then you must create two parts.
 
-To create parts, you can use the `status:add_part` method to add a part to the status line.
+To define parts, you can set `status_line.format` to an array with each item being a part.
 
-E.g. `status:add_part("PART FORMAT STRING")`
+E.g. 
+
+```lua
+status_line.format = {
+    "{file_name} | {icon}",
+    "{file_type} | {cursor_y}",
+}
+```
 
 An example part format string is as follows: `This is my file: {file_name}`
 
@@ -308,7 +315,7 @@ The following options are available:
 
 Anything outside of these `{}` will be put in as is, which allows you to put separators or static text
 
-After adding your parts to the status line, the next thing you can set is the alignment / padding
+After defining your parts to the status line, the next thing you can set is the alignment / padding
 
 There are two modes to pad / align status parts:
 
