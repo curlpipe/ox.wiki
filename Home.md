@@ -1,47 +1,55 @@
-Hello, and welcome to the Ox wiki.
+Welcome to the Ox wiki.
 
-I want to document the ins and outs of the Ox editor to help guide you from installation to usage to configuration.
+Here you can find the ins and outs of the Ox editor that will help guide you from installation to configuration to writing your own plug-ins to extend the behaviour of the editor.
 
-I aim for Ox to be a lightweight editor which can be configured to push it towards replacing some of the more heavy editors that may be in your toolbelt as a programmer.
+Where you edit code is one of the most important tools in your toolbelt as a programmer. Ox aims to be equipped with everything you need while not overwhelming the user with hundreds of different niche options.
 
 If you feel any part of this documentation is vague or incorrect, please feel free to open an issue.
 
-# Start Here
+# Ox Jump Start
 
-## Stage 1: Installation
+## Stage 1 - [Installation](https://github.com/curlpipe/ox/wiki/Installation)
 
-The first step is installing the editor.
+First things first, it's time to get Ox installed.
 
-Just a note, by far the best way to install this editor is by compiling from source using cargo.
+It is recommended to compile from source using `cargo`, install via homebrew, or use the AUR package `ox-git` or `ox-bin`.
 
-Other sources are very likely to be out of date.
+Here is the command to install via cargo: `cargo install --git https://github.com/curlpipe/ox ox`
 
-Please see [Installation](https://github.com/curlpipe/ox/wiki/Installation) for more information on how to install Ox.
+## Stage 2 - [Configuration](https://github.com/curlpipe/ox/wiki/Configuration)
 
-## Stage 2: Command Line
+Now Ox is installed, you can access the configuration assistant to help you set up the editor to your preference.
 
-So, you can now query `ox` from your command line, it's time to start it.
+All you need to do is run `ox` and then answer the questions.
 
-You can see [Command Line Interface](https://github.com/curlpipe/ox/wiki/Command-line-interface) on how to start Ox
+At the end of the set-up, you'll be put into Ox and you can move onto the next stage.
 
-## Stage 3: General Editing
+## Stage 3 - [General Editing](https://github.com/curlpipe/ox/wiki/General-editing)
 
-So, now you've opened Ox, it's time to get to grips with the basics of editing files
+So, now you've opened Ox, and it's been configured to your liking, it's time to start editing.
 
-Go to [General Editing](https://github.com/curlpipe/ox/wiki/General-editing) on how to navigate and edit files within the editor
+Ox isn't modal, so you can start typing text straight in with no added steps.
 
-## Stage 4: Configuration
+You can use the key binding `Ctrl + H` to access the built-in help message by default.
 
-So, you are able to open files in ox, edit them, save them and maybe even know some more advanced tricks.
+## Stage 4 - [Command Line Interface](https://github.com/curlpipe/ox/wiki/Command-line-interface)
 
-If you don't like the existing colour scheme, or perhaps want to change how things show up, then it may be possible through configuration.
+With Ox installed, it's time to get started. Open your terminal and use the command `ox --help` to see how you can open Ox.
 
-You can also at this stage start writing plugins to introduce functionality to make the editor more comfortable for your usage.
+In short, `ox [file path]` will open the file, and you can open multiple files via `ox [file1] [file2]`
 
-Coming soon: a whole host of built in plugins included in the repository for your usage
+## Stage 5 - [Plugins](https://github.com/curlpipe/ox/wiki/Plugins)
 
-Go to [Configuration](https://github.com/curlpipe/ox/wiki/Configuration) on how to navigate and edit files within the editor
+You would have added plug-ins during the set-up process.
 
-## Stage 5: Future
+You can find more information here about how to use the plug-ins you have installed and more.
 
-If you're looking for what is in store in future versions, consider looking at the [Roadmap](https://github.com/curlpipe/ox/wiki/Roadmap)
+You can also find information about writing your own plug-ins to add extra behaviour to the editor.
+
+## Stage 6 - [Roadmap](https://github.com/curlpipe/ox/wiki/Roadmap)
+
+If you're looking for what is in store in future versions, consider looking at the roadmap
+
+If you wish to contribute, add your own feature or fix a particular bug, please feel free to open up an issue / pull request.
+
+Here's to building a powerful tool for the modern programmer :beers:
