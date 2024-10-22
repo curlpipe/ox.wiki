@@ -2,16 +2,21 @@ If you would like to see a feature, please feel free to open an issue and I woul
 
 Ox has the following features planned (in no particular order):
 
-- [X] Plug-in system
-- [ ] Plug-ins for
-    - [X] Auto indentation
-    - [X] Auto brackets and quotes
-    - [ ] Automatic backup of documents
-    - [ ] File tree
-    - [ ] Discord Rich Presence
-    - [ ] Easy todo lists
-    - [ ] Web development
-        - [ ] Easy HTML tag pairs
-        - [ ] A live HTML editor
-- [ ] Configuration assistant (to help you build a configuration file and syntax highlighting scheme)
-- [X] Mouse support (for moving the cursor, copying and pasting)
+- [x] Configuration Assistant
+- [ ] Cross-Platform Support
+    - [ ] Windows
+    - [ ] macOS
+- [ ] File Splits
+- [ ] File Tree
+- [ ] Terminal within the editor
+- [ ] Bulk Editing
+    - [ ] Multi Cursors
+    - [ ] Macros
+- [ ] LSP
+    - [ ] Code Formatting
+    - [ ] Warnings & Errors
+    - [ ] Autocomplete
+- [ ] AI Features
+    - [ ] Write code based on comments written in the file
+    - [ ] Asking questions about a document or codebase
+    - [ ] Asking questions about inspiration or ideas for the codebase
