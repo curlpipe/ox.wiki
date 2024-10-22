@@ -7,12 +7,13 @@ Ox: A lightweight and flexible text editor
 USAGE: ox [options] [files]
 
 OPTIONS:
-  --help, -h                 : Show this help message
-  --version, -v              : Show the version number
-  --config [path], -c [path] : Specify the configuration file
-  --readonly, -r             : Prevent opened files from writing
-  --filetype [ext], -f [ext] : Set the file type of files opened
-  --stdin                    : Reads file from the stdin
+  --help, -h                   : Show this help message
+  --version, -v                : Show the version number
+  --config [path], -c [path]   : Specify the configuration file
+  --readonly, -r               : Prevent opened files from writing
+  --filetype [name], -f [name] : Set the file type of files opened
+  --stdin                      : Reads file from the stdin
+  --config-assist              : Activate the configuration assistant
 
 EXAMPLES:
   ox
@@ -20,8 +21,9 @@ EXAMPLES:
   ox test.txt test2.txt
   ox /home/user/docs/test.txt
   ox -c config.lua test.txt
-  ox -r -c ~/.config/.oxrc -f lua my_file.lua
-  tree | ox -r
+  ox -r -c ~/.config/.oxrc -f Lua my_file.lua
+  tree | ox -r --stdin
+  ox --config-assist
 ```
 
 ## Deeper Explanation
@@ -65,3 +67,7 @@ If you want to view the output of a command, for example, you can do so as such:
 `tree | ox --stdin`
 
 In this case, it runs the command `tree` and pipes the input into ox, where the --stdin option makes ox receive the input
+
+#### config assist
+
+Using this option will trigger the configuration assistant, which will allow you to re-configure Ox to your liking. At the end, there will be a warning, if you choose to write the new configuration you've created, it will move your existing configuration file to `.oxrc-backup`.
