@@ -14,6 +14,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 
 - [Pairs](#pairs)
 - [Autoindent](#autoindent)
+- [Quickcomment](#quickcomment)
 - [Pomodoro Timer](#pomodoro)
 - [Update Notification](#update-notification)
 - [Typing Speed](#typing-speed)
@@ -56,6 +57,26 @@ when the return key is pressed between two brackets
 You can install your own local copy in `~/.config/ox` by running the command `plugin install autoindent` and then entering `y` at the prompt asking to reinstall.
 
 You can also disable and uninstall it by running `plugin uninstall autoindent`.
+
+Usage:
+
+You can use the key binding `Ctrl + Tab` to indent a line / selection of lines.
+
+You can use the key binding `Shift + Tab` to dedent a line / selection of lines.
+
+## Quickcomment
+
+Helps you to quickly comment and uncomment lines of code.
+
+:ballot_box_with_check:  Enabled by default
+
+You can install your own local copy in `~/.config/ox` by running the command `plugin install quickcomment` and then entering `y` at the prompt asking to reinstall.
+
+You can also disable and uninstall it by running `plugin uninstall pairs`
+
+Usage:
+
+By default, the key `Alt + C` will toggle comment / uncomment the current line
 
 ## Pomodoro
 
@@ -369,6 +390,9 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:select_left` | This command will move the cursor left whilst selecting  | `editor:select_left()` which will move the cursor left whilst selecting |
 |  `editor:select_right` | This command will move the cursor right whilst selecting  | `editor:select_right()` which will move the cursor right whilst selecting |
 |  `editor:select_all` | This command will select all the text in the currently open document  | `editor:select_all()` which will select all the text in the currently open document |
+|  `editor:select_to` | This command will select to a certain position within the document  | `editor:select_to(x, y)` which will move to the x position `x` and the y position `y`. |
+|  `editor:cancel_selection` | This command will cancel the current selection. | `editor:cancel_selection()` which will cancel the current selection. |
+|  `editor:cursor_to_viewport` | This command will move the viewport over the cursor. | `editor:cursor_to_viewport()` which will move the viewport over the cursor position. |
 |  `editor:copy` | This command will copy the currently selected text  | `editor:copy()` which will copy the currently selected text |
 |  `editor:reload_config` | This command will reload the config file for when you want to load in any changes | `editor:reload_config()` which will reload the configuration file |
 |  `editor:reload_plugins` | This command will reload the plugins for when you want to load in any changes | `editor:reload_plugins()` which will reload the plugins |
@@ -376,7 +400,11 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:rerender_feedback_line` | This command will force the editor to re-render just the feedback line | `editor:rerender_feedback_line()` which will force a rerender on just the feedback line |
 |  `editor:rerender_status_line` | This command will force the editor to re-render just the status line | `editor:rerender_status_line()` which will force a rerender on just the status line |
 |  `editor:reset_terminal` | This command will reset the terminal to ensure that everything works correctly after another TUI program hijacks the terminal.  | `editor:reset_terminal()` which resets the terminal |
+|  `editor:cursor_snap` | This command will cache the current y position of the cursor such that when the user moves directly up or down, it will retain that y position.  | `editor:cursor_snap()` which caches the y position of the cursor. |
+|  `editor:move_line_up` | This command will move the current line the user is on upwards.  | `editor:move_line_up()` which swaps the current line with the line above. |
+|  `editor:move_line_down` | This command will move the current line the user is on downwards.  | `editor:move_line_down()` which swaps the current line with the line below. |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
+|  `editor.selection` | This command will return the current position of where the selection starts or ends within the document  | `editor.selection.y` which will return the line that the selection currently ends / starts on |
 |  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
 |  `editor.file_extension` | This command will return the extension of the file currently open  | `editor.file_extension` which will return the extension of the file that is currently being looked at |
 |  `editor.file_path` | This command will return the path of the file currently open  | `editor.file_path` which will return the path of the file that is currently being looked at |
@@ -387,6 +415,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor.current_document_id` | This command will give the ID of the document that the user is currently looking at  | `editor.current_document_id` which will return `1` for example, if the user is looking at the second document open and `0` if the user is looking at the first one  |
 |  `editor.document_count` | This command will return the number of documents currently open  | `editor.document_count` which will return `5` if there are 5 documents currently open in the editor |
 |  `editor.pasting` | This command will return true if the editor is currently having text pasted into it  | `editor.pasting` will return true if the user is currently pasting something into the editor and vice versa for false |
+
 
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
 
@@ -605,6 +634,14 @@ You can also bind an event for when the editor exits. This is useful for any cle
 ```lua
 event_mapping["exit"] = function()
     -- Run code when the editor exits
+end
+```
+
+By default, paste events are not given to normal bindings e.g. if you paste the string `test` into the editor, it won't issue events for `t`, `e` and `s` and `t` (again). To react to paste events, you must use the following:
+
+```lua
+event_mapping["paste"] = function(paste_text)
+    -- paste_text contains the text that the user has pasted
 end
 ```
 
