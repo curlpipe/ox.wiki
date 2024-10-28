@@ -42,6 +42,11 @@ You can type straight into the document and use the backspace, return, tab and d
 | `Alt + Down`  | Move the current line down one.  |
 | `Ctrl + D`  | Delete the current line.  |
 | `Ctrl + W`  | A shortcut to quickly delete a word (the one to the left of the cursor).  |
+| `Alt + V`  | Shift the editor to make sure the cursor comes into view.  |
+| `Esc`  | Cancel selection.  |
+| `Alt + C`  | Comment or uncomment a line.  |
+| `Ctrl + Tab`  | Indent a line / selection of lines.  |
+| `Shift + Tab`  | Dedent a line / selection of lines.  |
 
 Feel free to play around with these command shortcuts to get familiar with them.
 
