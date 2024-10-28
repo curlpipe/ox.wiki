@@ -6,12 +6,12 @@ Ox has the following features planned (in no particular order):
 - [ ] Cross-Platform Support
     - [ ] Windows
     - [ ] macOS
-- [ ] File Splits
-- [ ] File Tree
-- [ ] Terminal within the editor
 - [ ] Bulk Editing
     - [ ] Multi Cursors
     - [ ] Macros
+- [ ] File Splits
+- [ ] File Tree
+- [ ] Terminal within the editor
 - [ ] LSP
     - [ ] Code Formatting
     - [ ] Warnings & Errors
