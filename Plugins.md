@@ -197,7 +197,7 @@ To stop the HTML live server, run the command `html stop`.
 
 When you close the editor, the HTML server will automatically stop for you.
 
-Every time an event happens and the entry point file has changed, all browsers currently on `localhost:5000` will reload the page
+Be default, every time you press `Ctrl + S` (mirroring the default save command), all browsers currently on `localhost:5000` will reload the page, but you can also have it refresh whenever the document is changed in-editor so it updates as you type. To do this, add the line `live_html = { refresh_when = "keypress" }`.
 
 ## Emmet
 
@@ -415,6 +415,7 @@ Here are all the commands that you can run that may come in handy:
 |  `editor.current_document_id` | This command will give the ID of the document that the user is currently looking at  | `editor.current_document_id` which will return `1` for example, if the user is looking at the second document open and `0` if the user is looking at the first one  |
 |  `editor.document_count` | This command will return the number of documents currently open  | `editor.document_count` which will return `5` if there are 5 documents currently open in the editor |
 |  `editor.pasting` | This command will return true if the editor is currently having text pasted into it  | `editor.pasting` will return true if the user is currently pasting something into the editor and vice versa for false |
+|  `editor.cwd` | Returns the current working directory  | `editor.cwd` will get the current working directory based on the file the user is currently looking at. |
 
 
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
