@@ -526,6 +526,11 @@ You can also access anything you would be able to access in the configuration fi
 
 Note that you will not be able to use external lua libraries without downloding the code for these libraries themselves. Therefore, if you're looking for certain functionality that is just not provided, then be sure to look above at the available APIs for if the functionality has already been implemented, and worst case, open an issue on github to request a certain feature to be provided to plug-ins.
 
+Here is a random list of internal functions that you might find useful:
+
+- `dir_exists("path/to/dir")` - returns true if the directory exists, otherwise false
+- `file_exists("path/to/file")` - returns true if the file exists, otherwise false
+
 # Examples of Plug-ins
 
 ## Displaying the date and time to the user in the editor
