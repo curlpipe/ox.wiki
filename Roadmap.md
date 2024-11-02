@@ -3,9 +3,9 @@ If you would like to see a feature, please feel free to open an issue and I woul
 Ox has the following features planned (in no particular order):
 
 - [x] Configuration Assistant
-- [ ] Cross-Platform Support
-    - [ ] Windows
-    - [ ] macOS
+- [x] Cross-Platform Support
+    - [x] Windows
+    - [x] macOS
 - [ ] Bulk Editing
     - [ ] Multi Cursors
     - [ ] Macros
