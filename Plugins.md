@@ -718,6 +718,7 @@ Within the command line, you can use one of the following commands:
 - `plugin install [plugin name]` - install a plug-in (make sure you substitute the correct name of the plug-in in without the .lua extension)
 - `plugin uninstall [plugin name]` - uninstall a plug-in (make sure you substitute the correct name of the plug-in without the .lua extension)
 - `plugin status` - check which plug-ins are enabled
+- `plugin update` - check for and update any out-of-date plug-ins
 
 Please open a pull request if you would like to add your own plug-in to Ox, add it to the `/plugins` folder at the root of the repository. This folder is where the plugin command gets the code from. By adding your plug-in to that folder, you add it to the plug-in manager within Ox.
 
