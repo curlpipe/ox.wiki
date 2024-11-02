@@ -112,7 +112,7 @@ To end the pomodoro timer, run the command `pomodoro stop`
 
 This is a very simple plug-in that will notify you if your currently installed Ox version differs from the latest one
 
-This plug-in uses networking so will require `curl` on UNIX systems and PowerShell networking on Windows systems.
+This plug-in uses networking so will require `curl` on all systems, including Windows.
 
 To install: run the command `plugin install update_notification`
 
@@ -449,11 +449,9 @@ In full, the available http method calls:
 - `http.put(url, data)`
 - `http.delete(url)`
 
-Under the hood, these call either `curl` or `powershell` depending on the operating system you're using.
+Under the hood, these call either `curl` across all operating systems, including windows.
 
-If you would like to force the use of a certain method, then you may override `http.backend` to either `powershell` or `curl`
-
-Make sure you have `curl` installed if you wish to use networking on Linux or macOS, although most of the time this binary is pre-installed.
+Make sure you have `curl` installed if you wish to use networking on Linux or macOS or windows, although most of the time this binary is pre-installed on these systems.
 
 ## Concurrency API
 
