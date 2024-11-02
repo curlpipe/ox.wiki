@@ -12,9 +12,9 @@ If you feel any part of this documentation is vague or incorrect, please feel fr
 
 First things first, it's time to get Ox installed.
 
-It is recommended to compile from source using `cargo`, install via homebrew, or use the AUR package `ox-git` or `ox-bin`.
+Here is the command to install via cargo from source: `cargo install --git https://github.com/curlpipe/ox ox`
 
-Here is the command to install via cargo: `cargo install --git https://github.com/curlpipe/ox ox`
+There are other installation methods, click on `Installation` above to get started.
 
 <h2>Stage 2 - <a href="https://github.com/curlpipe/ox/wiki/Configuration">Configuration</a> :gear:</h2>
 
