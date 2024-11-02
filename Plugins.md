@@ -199,6 +199,8 @@ When you close the editor, the HTML server will automatically stop for you.
 
 Be default, every time you press `Ctrl + S` (mirroring the default save command), all browsers currently on `localhost:5000` will reload the page, but you can also have it refresh whenever the document is changed in-editor so it updates as you type. To do this, add the line `live_html = { refresh_when = "keypress" }`.
 
+If you have a CSS file, for example, and you want livehtml to update the preview when you edit it, you can run the command `html track [file name]` e.g. `html track style.css`, and when you update style.css, it will refresh the main website too so you can see changes in style instead of waiting for you to edit your main entry point i.e. `index.html` where you ran `html start`
+
 ## Emmet
 
 This is a plug-in that will help you in web development through the [Emmet](https://emmet.io/) library.
