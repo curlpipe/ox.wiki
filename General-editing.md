@@ -47,6 +47,9 @@ You can type straight into the document and use the backspace, return, tab and d
 | `Alt + C`  | Comment or uncomment a line.  |
 | `Ctrl + Tab`  | Indent a line / selection of lines.  |
 | `Shift + Tab`  | Dedent a line / selection of lines.  |
+| `Shift + Home / End`  | Select to the start / end of the current line.  |
+| `Ctrl + Shift + Left / Right`  | Select by word.  |
+| `Shift + PageUp / PageDown`  | Select by page.  |
 
 Feel free to play around with these command shortcuts to get familiar with them.
 
