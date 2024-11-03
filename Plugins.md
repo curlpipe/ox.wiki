@@ -96,7 +96,7 @@ The first thing you want to do is add the output of the pomodoro somewhere in yo
 
 To do this, go to your `.oxrc` file and in your status line configuration section, add `{pomodoro_show}` to a part of your status line.
 
-E.g. `status_line:add_part(" {file_name}  |  {pomodoro_show} ")` will render the file name of the file currently in view and will show the output of the pomodoro timer to the right.
+E.g. `status_line.parts = { " {file_name}  |  {pomodoro_show} " }` will render the file name of the file currently in view and will show the output of the pomodoro timer to the right.
 
 You may need to restart Ox for it all to work correctly
 
@@ -143,7 +143,7 @@ To do this, simply add in `{typing_speed_show}` into the format strings of any o
 E.g.
 
 ```
-status_line:add_part(" {typing_speed_show} ")
+status_line.parts = { " {typing_speed_show} " }
 ```
 
 ## Todo Lists
@@ -174,6 +174,8 @@ If you change the state of a todo, it will also show you the statistics on how m
 ## Live HTML
 
 If you find yourself writing a lot of web pages, then this plug-in will help you visualise your changes instantly, as soon as you type them.
+
+:warning: Please note this is only confirmed to be working on Linux as of now.
 
 Install:
 
@@ -296,6 +298,8 @@ As for the commands that you can use:
 
 A plug-in that shows your Ox activity to other discord users.
 
+:warning: Please note this is only confirmed to be working on Linux as of now.
+
 Install:
 
 Make sure this setting is enabled for your Discord account.
@@ -318,7 +322,7 @@ You can also uninstall python / the `discord-rpc` module if you would like.
 
 Some of the above plug-ins are "built-in" which means that you don't actually need to install them as they come with the Ox binary as standard and are enabled.
 
-The built-in plug-ins are: `autoindent` and `pairs`.
+The built-in plug-ins are: `autoindent` and `pairs` and `quickcomment`.
 
 If you want to run a modified version of a built-in plug-in, then you can place the modified lua file of these plug-ins, and install them just as you would any other plug-in (see distribution of plug-ins).
 
