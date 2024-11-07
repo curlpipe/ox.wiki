@@ -68,3 +68,91 @@ At this prompt, you can use some of the following commands:
 - `help` - This will toggle a help message to the right hand side to provide a handy reference if you are just starting out. Run this command once to turn it on, and run it again to turn it off.
 - `readonly [boolean]` - This will change the read only status of the document. If you want the document that is currently open to be resistant to modification and saving, then you can run the command `readonly true`, and if you don't, you can run `readonly false`.
 - `filetype [file type]` - This will set the filetype of the document. If you have open a file that contains python code, for example, but the editor has not realised it is python code, then you can force it with the command `filetype Python`, the parameter to this command is the file type name, e.g. `Rust` for rust, `Lua` for lua, etc etc. You can find the full list of all the file type names [here](https://github.com/curlpipe/ox/wiki/Configuration#modifying-existing-file-types)
+
+## Bulk Editing
+
+If you often find yourself having to do repetitive and laborious tasks when editing your code or text, then these features may help you automate the boring stuff.
+
+### Multiple Cursors
+
+When you're in Ox, you can put down multiple different cursors and edit them all at once.
+
+When you're in a document, follow the following procedure:
+
+1. Navigate to a part of the document you want to edit
+2. Press <kbd>Ctrl</kbd> + <kbd>L Click</kbd> in locations of your document where you wish to put down a secondary cursor (shown in white by default). You can also click again in the same location to remove that secondary cursor.
+3. Start editing!
+4. Click anywhere in the document to get rid of the secondary cursors once you've finished
+
+See an example below
+
+Let's say we have a document (cursor is marked as `|`):
+
+```
+true|
+true
+true
+```
+
+we want to change all these true to false, we can do this by positioning our cursor at the end of the first line, then laying down other cursors by pressing <kbd>Ctrl</kbd> + <kbd>L Click</kbd> at the end of the other two lines, leaving us with the following:
+
+(our main / existing cursor is marked as `|` and our secondary cursors are marked as `_`)
+
+```
+true|
+true_
+true_
+```
+
+Now we can press backspace 4 times, and then write `false`
+
+This will result in the following document:
+
+```
+false|
+false_
+false_
+```
+
+With all cursors applying the edits we make on their own.
+
+Now, to get rid of all the secondary cursors and go back into normal editing mode, we can click anywhere in the document, which will remove the cursors.
+
+Try following this on your own to get used to the feeling of multiple cursors.
+
+### Macros
+
+If using multiple cursors isn't appropriate for the job, then you can use macros.
+
+This is where you can record editing events, and then play them back numerous times.
+
+To record a macro, run the command `macro record`, then you can perform editing events as you see fit. After you've finished press <kbd>Ctrl</kbd> + <kbd>Esc</kbd> to finish your recording.
+
+With your macro recorded, you can then run the command `macro play` to play back the editing events you just did. You can also run `macro play n` where `n` is some integer to run the macro `n` times back to back e.g. `macro play 3` to replay the events 3 times one after the other.
+
+Find an example below:
+
+Let's say we have this document:
+
+```
+hello => there
+inter => net
+roller => coaster
+```
+
+say we wanted to, for each line, remove the `=>` between each word
+
+This can be done as follows
+
+1. Position the cursor behind `hello` (where we will start our editing events)
+2. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to access the command line (unless you've manually changed this shortcut)
+3. Type the command `macro record` and press <kbd>Enter</kbd>
+4. Now we're recording a macro, we can start our editing events:
+    - <kbd>Ctrl</kbd> + <kbd>F</kbd> to access search, then search for `=>`, exiting at the first match
+    - Press <kbd>Delete</kbd> twice
+    - Move the cursor down and then press <kbd>Home</kbd> to go to the beginning of the line
+5. So we've recorded our editing events, and set the cursor up ready on the next line, we can finish recording our macro with <kbd>Ctrl</kbd> + <kbd>Esc</kbd>
+6. We can now replay our macro by running the command `macro play 2` (which will replay the macro twice, thus removing the `=>` on the two remaining lines)
+
+Give the above instructions a try in your editor to get used to the feel of recording and playing macros.
+
