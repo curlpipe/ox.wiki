@@ -423,7 +423,11 @@ Here are all the commands that you can run that may come in handy:
 |  `editor.document_count` | This command will return the number of documents currently open  | `editor.document_count` which will return `5` if there are 5 documents currently open in the editor |
 |  `editor.pasting` | This command will return true if the editor is currently having text pasted into it  | `editor.pasting` will return true if the user is currently pasting something into the editor and vice versa for false |
 |  `editor.cwd` | Returns the current working directory  | `editor.cwd` will get the current working directory based on the file the user is currently looking at. |
-
+|  `editor.macro_recording` | Returns true if the user is currently recording a macro.  | `editor.macro_recording` will return false when the user isn't recording a macro and true otherwise. |
+|  `editor.macro_playing` | Returns true if the user is currently playing back a macro.  | `editor.macro_recording` will return false when the user isn't playing back a macro and true otherwise. |
+|  `editor:macro_record_start` | Start recording a macro.  | `editor:macro_record_start` will start recording a macro. |
+|  `editor:macro_record_stop` | Stop recording a macro.  | `editor:macro_record_stop` will stop recording a macro. |
+|  `editor:macro_play` | Play a macro.  | `editor:macro_play(2)` will play a macro twice one after the other. |
 
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
 
