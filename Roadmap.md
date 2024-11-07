@@ -6,9 +6,9 @@ Ox has the following features planned (in no particular order):
 - [x] Cross-Platform Support
     - [x] Windows
     - [x] macOS
-- [ ] Bulk Editing
-    - [ ] Multi Cursors
-    - [ ] Macros
+- [x] Bulk Editing
+    - [x] Multi Cursors
+    - [x] Macros
 - [ ] File Splits
 - [ ] File Tree
 - [ ] Terminal within the editor
