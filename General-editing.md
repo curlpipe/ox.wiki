@@ -156,3 +156,58 @@ This can be done as follows
 
 Give the above instructions a try in your editor to get used to the feel of recording and playing macros.
 
+## Splits
+
+By default, when you open Ox, you may only view one file at a time.
+If you want to compare files or just see multiple on the same screen at the same time, then splits is the feature that can do that for you.
+
+You can control splits through the `split` command. Access the command line using <kbd>Ctrl</kbd> + <kbd>K</kbd> by default.
+
+See the sections below for commands you can use to control splits
+
+### Opening Splits
+
+How to actually make use of the splits feature by opening them
+
+- `split left [file path]` - opens the specified file to the left hand side of the file you're currently editing
+- `split right [file path]` - opens the specified file to the right hand side of the file you're currently editing
+- `split up [file path]` - opens the specified file above the file you're currently editing
+- `split down [file path]` - opens the specified file below the file you're currently editing
+
+### Resizing Splits
+
+You might want to have one file smaller and another file bigger in terms of space used on the screen
+
+- `split grow width` - Grows the current file's width in the editor (so you have more space when editing)
+- `split grow height` - Grows the current file's height in the editor (so you have more space when editing)
+- `split grow width [amount]` - Grows the current file's width in the editor by a certain amount, which should be between 0 and 1
+- `split grow height [amount]` - Grows the current file's height in the editor by a certain amount, which should be between 0 and 1
+- `split shrink width` - Shrinks the current file's width in the editor (leaving more space for other files in other splits)
+- `split shrink height` - Shrinks the current file's height in the editor (leaving more space for other files in other splits)
+- `split shrink width [amount]` - Shrinks the current file's width in the editor by a certain amount, which should be between 0 and 1
+- `split shrink height [amount]` - Shrinks the current file's height in the editor by a certain amount, which should be between 0 and 1
+
+### Moving Around
+
+If you are currently editing a file, but you want to start editing a different file opened in another split, you can use the following commands
+
+- `split focus up` - Move the cursor to the split above the currently focused one
+- `split focus down` - Move the cursor to the split below the currently focused one
+- `split focus left` - Move the cursor to the split to the left of the currently focused one
+- `split focus right` - Move the cursor to the split to the right of the currently focused one
+
+### Closing Splits
+
+If you have decided you want to close a split, then you may navigate to the split (by changing the focus using the commands above)
+and then press <kbd>Ctrl</kbd> + <kbd>Q</kbd> by default to close the files held within that split.
+
+### Example Usage
+
+Let's say that you had two files (`file1.txt` and `file2.txt`) you wanted to be side by side:
+
+1. Open the editor by typing in `ox file1.txt`
+2. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to activate the command line
+3. Type `split right file2.txt` to open the second file to the right of the first
+4. By default, your cursor will now be editing the `file2.txt` we've just opened, to focus back to the first file, you may type `split focus left` to move back to the left hand file (`file1.txt`).
+5. I've now finished with `file1.txt`, so I can press <kbd>Ctrl</kbd> + <kbd>Q</kbd> to close it, leaving just `file2.txt` open
+6. I've now also finished with `file2.txt` so I can again press <kbd>Ctrl</kbd> + <kbd>Q</kbd> to close it, and as no more files are open in Ox, it will exit.
