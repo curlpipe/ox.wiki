@@ -403,13 +403,23 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:reload_config` | This command will reload the config file for when you want to load in any changes | `editor:reload_config()` which will reload the configuration file |
 |  `editor:reload_plugins` | This command will reload the plugins for when you want to load in any changes | `editor:reload_plugins()` which will reload the plugins |
 |  `editor:rerender` | This command will force the editor to re-render its interface | `editor:rerender()` which will force a rerender |
-|  `editor:rerender_feedback_line` | This command will force the editor to re-render just the feedback line | `editor:rerender_feedback_line()` which will force a rerender on just the feedback line |
-|  `editor:rerender_status_line` | This command will force the editor to re-render just the status line | `editor:rerender_status_line()` which will force a rerender on just the status line |
+|  `editor:rerender_feedback_line` | This command will force the editor to re-render (same as `editor:render`) | `editor:rerender_feedback_line()` which will force a rerender the editor |
+|  `editor:rerender_status_line` | This command will force the editor to re-render (same as `editor:render`) | `editor:rerender_status_line()` which will force a rerender the editor |
 |  `editor:reset_terminal` | This command will reset the terminal to ensure that everything works correctly after another TUI program hijacks the terminal.  | `editor:reset_terminal()` which resets the terminal |
 |  `editor:cursor_snap` | This command will cache the current y position of the cursor such that when the user moves directly up or down, it will retain that y position.  | `editor:cursor_snap()` which caches the y position of the cursor. |
 |  `editor:move_line_up` | This command will move the current line the user is on upwards.  | `editor:move_line_up()` which swaps the current line with the line above. |
 |  `editor:move_line_down` | This command will move the current line the user is on downwards.  | `editor:move_line_down()` which swaps the current line with the line below. |
 |  `editor:panic` | This command will immediately halt the editor and print the string provided in the argument, this should only be used for debugging purposes. | `editor:panic("This was run")` which will purposefully crash the editor and print the text `[Error] This was run`  |
+|  `editor:open_split_up` | This command will open a file in a split above | `editor:open_split_up("test.txt")` which will open the file `test.txt` in a split above |
+|  `editor:open_split_down` | This command will open a file in a split below | `editor:open_split_down("test.txt")` which will open the file `test.txt` in a split below |
+|  `editor:open_split_left` | This command will open a file in a split to the left | `editor:open_split_left("test.txt")` which will open the file `test.txt` in a split to the left |
+|  `editor:open_split_right` | This command will open a file in a split to the right | `editor:open_split_right("test.txt")` which will open the file `test.txt` in a split to the right |
+|  `editor:grow_split` | This command will grow the currently selected split by a certain amount on a certain axis | `editor:grow_split(axis, amount)` which will increase the axis (either "width" or "height") by an amount (between 0 and 1, recommended 0.15) |
+|  `editor:shrink_split` | This command will shrink the currently selected split by a certain amount on a certain axis | `editor:shrink_split(axis, amount)` which will decrease the axis (either "width" or "height") by an amount (between 0 and 1, recommended 0.15) |
+|  `editor:focus_split_up` | This command will move the focus to the split above | `editor:focus_split_up()` which will move the focus to the split above |
+|  `editor:focus_split_down` | This command will move the focus to the split below | `editor:focus_split_down()` which will move the focus to the split below |
+|  `editor:focus_split_left` | This command will move the focus to the split to the left | `editor:focus_split_left()` which will move the focus to the split on the left |
+|  `editor:focus_split_right` | This command will move the focus to the split to the right | `editor:focus_split_right()` which will move the focus to the split on the right |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
 |  `editor.selection` | This command will return the current position of where the selection starts or ends within the document  | `editor.selection.y` which will return the line that the selection currently ends / starts on |
 |  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
