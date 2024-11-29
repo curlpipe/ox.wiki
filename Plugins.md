@@ -336,7 +336,11 @@ If you want to *disable* a built-in plug-in because you don't like the feature, 
 
 When writing plug-ins, you are very likely going to want to interact with the editor somehow, whether it's displaying a message to the user, or writing some text for them. The way to interact with the editor is through the API. There are a wide range of methods available for you to call, attached to an  `editor` table.
 
-Here are all the commands that you can run that may come in handy:
+All the editor commands that you can run are sorted into sections below.
+
+### User Input / Output
+
+For telling the user things and asking them questions
 
 |  Command | Description  | Example usage  |
 |---|---|---|
@@ -344,6 +348,13 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:display_warning` | This command will display a warning message to the user (yellow by default)  | `editor:display_warning("backup failed")` which will show a warning message saying "backup failed"  |
 |  `editor:display_info` | This command will display an information message to the user (blue by default)  | `editor:display_info("time to take a break")` which will show info to the user asking them to take a break  |
 |  `editor:prompt` | This command will ask the user for something and return what they entered | `name = editor:prompt("What's your name")` which will ask the user their name and store their answer in the `name` variable |
+
+### Editing & Moving
+
+For moving around, reading from and writing to a document
+
+|  Command | Description  | Example usage  |
+|---|---|---|
 |  `editor:insert` | This command will insert specified text at the place where the cursor currently is in the document  | `editor:insert("3.141")` which will insert PI (the number) where the user's cursor currently is |
 |  `editor:remove` | This command will essentially just simulate the user pressing the backspace key, and will delete whatever is behind the cursor  | `editor:remove()` which will simulate the user pressing backspace  |
 |  `editor:insert_line` | This command will insert a line at the current position of the cursor, it essentially simulates the user pressing the enter key  | `editor:insert_line()` which will simulate the user pressing enter  |
@@ -365,32 +376,11 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:remove_at` | This command will remove the a character at a certain x and y location  | `editor:remove_at(4, 1)` which will remove the 4th character on the 1st line  |
 |  `editor:insert_line_at` | This command will insert a line at a certain line number  | `editor:insert_line_at("new line", 4)` which will create a new line on line 4 of the document with the text "new line"  |
 |  `editor:remove_line_at` | This command will remove the line at a certain index  | `editor:remove_line_at(4)` which will remove the 4th line in the document  |
-|  `editor:open_command_line` | This command will open the command line  | `editor:open_command_line()` which will open the command line  |
-|  `editor:previous_tab` | This command will move to the previous document that is currently opened in the editor  | `editor:previous_tab()` which will move focus to the previous document that is currently opened  |
-|  `editor:next_tab` | This command will move to the next document that is currently opened in the editor  | `editor:next_tab()` which will move focus to the next document that is currently opened  |
-|  `editor:new` | This command will create and open a new document for the user to write in  | `editor:new()` which will create a new document  |
-|  `editor:open` | This command will ask the user for a file name and then open that file  | `editor:open()` which will ask the user for a file to open, and then open it  |
-|  `editor:save` | This command will save the document the user is currently on  | `editor:save()` which will save the current document  |
-|  `editor:save_as` | This command will ask the user for a file name and save the current document to that path  | `editor:save_as()` which will ask the user for a path to save the current document to  |
-|  `editor:save_all` | This command will save all currently opened documents  | `editor:()` which will save all opened documents  |
-|  `editor:quit` | This command will quit the current document (and the whole editor if all documents are quit out of)  | `editor:quit()` which will close the current document (and the whole editor if all documents have been closed)  |
-|  `editor:undo` | This command will trigger an undo action  | `editor:undo()` which will undo the last change the user made  |
-|  `editor:redo` | This command will trigger a redo action  | `editor:redo()` which will redo the last change the user made  |
-|  `editor:commit` | This command will create a snapshot to restore to on undo/redo | `editor:commit()` which will commit changes to the event stack  |
-|  `editor:search` | This command will trigger the search wizard  | `editor:search()` which will ask the user for what they wish to search for and move the cursor along all matches  |
-|  `editor:replace` | This command will open the replace wizard  | `editor:replace()` which will ask the user what they want to replace and what to replace with, and then provide options to replace certain instances or all instances  |
 |  `editor:get` | This command will get the entire contents of the file  | `editor:get()` which will get the entire contents of the currently opened document |
 |  `editor:get_character` | This command will get the character that the cursor is currently over  | `editor:get_character()` which will return `e`, for example, if the cursor in the editor is next to the letter `e` in the document |
 |  `editor:get_character_at` | This command will get a character at a certain location within the document  | `editor:get_character_at(3, 1)` which will get the 3rd character on the first line |
 |  `editor:get_line` | This command will get the line the cursor is currently on in the document  | `editor:get_line()` which will get line 2, for example, if the cursor in the document is currently at line 2 |
 |  `editor:get_line_at` | This command will get the line at a certain index  | `editor:get_line_at(5)` which will get the fifth line in the document |
-|  `editor:move_to_document` | This command will move to a document that is currently open | `editor:move_to_document(0)` which will move to the first document that is open in the editor |
-|  `editor:move_previous_match` | This command will move to a previous instance of a certain string | `editor:move_previous_match("self")` which will search backwards until it finds the text `self`, and then move the cursor to where that text is in the document |
-|  `editor:move_next_match` | This command will move to the next instance of a certain string  | `editor:move_next_match("bar")` which will search forwards until it finds the text `bar`, and then move the cursor to where that text is in the document |
-|  `editor:hide_help_message` | This command will hide the in-editor help message  | `editor:hide_help_message()` which will hide the help message |
-|  `editor:show_help_message` | This command will show the in-editor help message | `editor:show_help_message()` which will show the help message |
-|  `editor:set_read_only` | This command will set the file's read only status  | `editor:set_read_only(true)` which will make the file that is currently open read only |
-|  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("Python")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting. Note the argument is the file type name in version 0.6.6 and up, and the file extension (e.g. `py`) in lower versions |
 |  `editor:select_up` | This command will move the cursor up whilst selecting  | `editor:select_up()` which will move the cursor up whilst selecting |
 |  `editor:select_down` | This command will move the cursor down whilst selecting  | `editor:select_down()` which will move the cursor down whilst selecting |
 |  `editor:select_left` | This command will move the cursor left whilst selecting  | `editor:select_left()` which will move the cursor left whilst selecting |
@@ -399,16 +389,59 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:select_to` | This command will select to a certain position within the document  | `editor:select_to(x, y)` which will move to the x position `x` and the y position `y`. |
 |  `editor:cancel_selection` | This command will cancel the current selection. | `editor:cancel_selection()` which will cancel the current selection. |
 |  `editor:cursor_to_viewport` | This command will move the viewport over the cursor. | `editor:cursor_to_viewport()` which will move the viewport over the cursor position. |
+|  `editor:cursor_snap` | This command will cache the current y position of the cursor such that when the user moves directly up or down, it will retain that y position.  | `editor:cursor_snap()` which caches the y position of the cursor. |
+|  `editor:move_line_up` | This command will move the current line the user is on upwards.  | `editor:move_line_up()` which swaps the current line with the line above. |
+|  `editor:move_line_down` | This command will move the current line the user is on downwards.  | `editor:move_line_down()` which swaps the current line with the line below. |
+
+### Document & Disk Management
+
+For managing the state of documents in the editor and on the disk
+
+|  Command | Description  | Example usage  |
+|---|---|---|
+|  `editor:new` | This command will create and open a new document for the user to write in  | `editor:new()` which will create a new document  |
+|  `editor:open` | This command will ask the user for a file name and then open that file  | `editor:open()` which will ask the user for a file to open, and then open it  |
+|  `editor:save` | This command will save the document the user is currently on  | `editor:save()` which will save the current document  |
+|  `editor:save_as` | This command will ask the user for a file name and save the current document to that path  | `editor:save_as()` which will ask the user for a path to save the current document to  |
+|  `editor:save_all` | This command will save all currently opened documents  | `editor:()` which will save all opened documents  |
+|  `editor:quit` | This command will quit the current document (and the whole editor if all documents are quit out of)  | `editor:quit()` which will close the current document (and the whole editor if all documents have been closed)  |
+|  `editor:previous_tab` | This command will move to the previous document that is currently opened in the editor  | `editor:previous_tab()` which will move focus to the previous document that is currently opened  |
+|  `editor:next_tab` | This command will move to the next document that is currently opened in the editor  | `editor:next_tab()` which will move focus to the next document that is currently opened  |
+|  `editor:undo` | This command will trigger an undo action  | `editor:undo()` which will undo the last change the user made  |
+|  `editor:redo` | This command will trigger a redo action  | `editor:redo()` which will redo the last change the user made  |
+|  `editor:commit` | This command will create a snapshot to restore to on undo/redo | `editor:commit()` which will commit changes to the event stack  |
+|  `editor:search` | This command will trigger the search wizard  | `editor:search()` which will ask the user for what they wish to search for and move the cursor along all matches  |
+|  `editor:replace` | This command will open the replace wizard  | `editor:replace()` which will ask the user what they want to replace and what to replace with, and then provide options to replace certain instances or all instances  |
+|  `editor:move_to_document` | This command will move to a document that is currently open | `editor:move_to_document(0)` which will move to the first document that is open in the editor |
+|  `editor:move_previous_match` | This command will move to a previous instance of a certain string | `editor:move_previous_match("self")` which will search backwards until it finds the text `self`, and then move the cursor to where that text is in the document |
+|  `editor:move_next_match` | This command will move to the next instance of a certain string  | `editor:move_next_match("bar")` which will search forwards until it finds the text `bar`, and then move the cursor to where that text is in the document |
+|  `editor:set_read_only` | This command will set the file's read only status  | `editor:set_read_only(true)` which will make the file that is currently open read only |
+|  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("Python")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting. Note the argument is the file type name in version 0.6.6 and up, and the file extension (e.g. `py`) in lower versions |
 |  `editor:copy` | This command will copy the currently selected text  | `editor:copy()` which will copy the currently selected text |
+|  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
+|  `editor.selection` | This command will return the current position of where the selection starts or ends within the document  | `editor.selection.y` which will return the line that the selection currently ends / starts on |
+|  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
+|  `editor.file_extension` | This command will return the extension of the file currently open  | `editor.file_extension` which will return the extension of the file that is currently being looked at |
+|  `editor.file_path` | This command will return the path of the file currently open  | `editor.file_path` which will return the path of the file that is currently being looked at |
+|  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
+|  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
+|  `editor.document_type` | This command will return the type of document you're looking at  | `editor.document_type` which will return "Python", for example, if you are looking at a `.py` file |
+
+### Editor Management
+
+For managing the editor as a whole
+
+|  Command | Description  | Example usage  |
+|---|---|---|
+|  `editor:open_command_line` | This command will open the command line  | `editor:open_command_line()` which will open the command line  |
+|  `editor:hide_help_message` | This command will hide the in-editor help message  | `editor:hide_help_message()` which will hide the help message |
+|  `editor:show_help_message` | This command will show the in-editor help message | `editor:show_help_message()` which will show the help message |
 |  `editor:reload_config` | This command will reload the config file for when you want to load in any changes | `editor:reload_config()` which will reload the configuration file |
 |  `editor:reload_plugins` | This command will reload the plugins for when you want to load in any changes | `editor:reload_plugins()` which will reload the plugins |
 |  `editor:rerender` | This command will force the editor to re-render its interface | `editor:rerender()` which will force a rerender |
 |  `editor:rerender_feedback_line` | This command will force the editor to re-render (same as `editor:render`) | `editor:rerender_feedback_line()` which will force a rerender the editor |
 |  `editor:rerender_status_line` | This command will force the editor to re-render (same as `editor:render`) | `editor:rerender_status_line()` which will force a rerender the editor |
 |  `editor:reset_terminal` | This command will reset the terminal to ensure that everything works correctly after another TUI program hijacks the terminal.  | `editor:reset_terminal()` which resets the terminal |
-|  `editor:cursor_snap` | This command will cache the current y position of the cursor such that when the user moves directly up or down, it will retain that y position.  | `editor:cursor_snap()` which caches the y position of the cursor. |
-|  `editor:move_line_up` | This command will move the current line the user is on upwards.  | `editor:move_line_up()` which swaps the current line with the line above. |
-|  `editor:move_line_down` | This command will move the current line the user is on downwards.  | `editor:move_line_down()` which swaps the current line with the line below. |
 |  `editor:panic` | This command will immediately halt the editor and print the string provided in the argument, this should only be used for debugging purposes. | `editor:panic("This was run")` which will purposefully crash the editor and print the text `[Error] This was run`  |
 |  `editor:open_split_up` | This command will open a file in a split above | `editor:open_split_up("test.txt")` which will open the file `test.txt` in a split above |
 |  `editor:open_split_down` | This command will open a file in a split below | `editor:open_split_down("test.txt")` which will open the file `test.txt` in a split below |
@@ -420,19 +453,17 @@ Here are all the commands that you can run that may come in handy:
 |  `editor:focus_split_down` | This command will move the focus to the split below | `editor:focus_split_down()` which will move the focus to the split below |
 |  `editor:focus_split_left` | This command will move the focus to the split to the left | `editor:focus_split_left()` which will move the focus to the split on the left |
 |  `editor:focus_split_right` | This command will move the focus to the split to the right | `editor:focus_split_right()` which will move the focus to the split on the right |
-|  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
-|  `editor.selection` | This command will return the current position of where the selection starts or ends within the document  | `editor.selection.y` which will return the line that the selection currently ends / starts on |
-|  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
-|  `editor.file_extension` | This command will return the extension of the file currently open  | `editor.file_extension` which will return the extension of the file that is currently being looked at |
-|  `editor.file_path` | This command will return the path of the file currently open  | `editor.file_path` which will return the path of the file that is currently being looked at |
-|  `editor.document_name` | This command will return the name of the document  | `editor.document_name` which will return the name of the document that is currently being looked at |
-|  `editor.document_length` | This command will return the number of lines in the document currently open  | `editor.document_length` which will return 300 if the document currently being looked at is 300 lines in length |
-|  `editor.document_type` | This command will return the type of document you're looking at  | `editor.document_type` which will return "Python", for example, if you are looking at a `.py` file |
 |  `editor.version` | This command will return the version of the editor  | `editor.version` which will return "0.4.3" if you're using version 0.4.3 of Ox |
 |  `editor.current_document_id` | This command will give the ID of the document that the user is currently looking at  | `editor.current_document_id` which will return `1` for example, if the user is looking at the second document open and `0` if the user is looking at the first one  |
 |  `editor.document_count` | This command will return the number of documents currently open  | `editor.document_count` which will return `5` if there are 5 documents currently open in the editor |
-|  `editor.pasting` | This command will return true if the editor is currently having text pasted into it  | `editor.pasting` will return true if the user is currently pasting something into the editor and vice versa for false |
 |  `editor.cwd` | Returns the current working directory  | `editor.cwd` will get the current working directory based on the file the user is currently looking at. |
+
+### Macros
+
+For managing macros
+
+|  Command | Description  | Example usage  |
+|---|---|---|
 |  `editor.macro_recording` | Returns true if the user is currently recording a macro.  | `editor.macro_recording` will return false when the user isn't recording a macro and true otherwise. |
 |  `editor.macro_playing` | Returns true if the user is currently playing back a macro.  | `editor.macro_recording` will return false when the user isn't playing back a macro and true otherwise. |
 |  `editor:macro_record_start` | Start recording a macro.  | `editor:macro_record_start` will start recording a macro. |
