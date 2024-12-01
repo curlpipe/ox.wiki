@@ -229,6 +229,20 @@ it can be set (for example) like `colors.error_fg = "black"`
 
 ---
 
+**Splits**
+
+Referring to the colour of the separating bars between files
+
+background found in `colors.split_bg`
+
+it can be set (for example) like `colors.split_bg = "black"`
+
+foreground found in `colors.split_fg`
+
+it can be set (for example) like `colors.split_fg = "white"`
+
+---
+
 ### Document Behaviour
 
 You can configure how many spaces tabs will be rendered as by setting the following:
@@ -339,6 +353,8 @@ status_line.alignment = "between"
 ### Tab Line
 
 You can enable the tab line using `tab_line.enabled`
+
+You also see that `|` character by default after every tab, that can be configured easily using `tab_line.separators`, set this to `true` to keep them, or `false` to turn them off so you have seamless tabs.
 
 You can also adjust how each tab is formatted, similar to the status line above
 
