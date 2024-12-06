@@ -470,6 +470,12 @@ For managing macros
 |  `editor:macro_record_stop` | Stop recording a macro.  | `editor:macro_record_stop` will stop recording a macro. |
 |  `editor:macro_play` | Play a macro.  | `editor:macro_play(2)` will play a macro twice one after the other. |
 
+### File Tree
+
+|  Command | Description  | Example usage  |
+|---|---|---|
+|  `editor:toggle_file_tree` | Will open or close the file tree.  | `editor:toggle_file_tree()` |
+
 Now you know how to interact and control the editor from your plug-ins, you can get to work writing them.
 
 ## Networking API
