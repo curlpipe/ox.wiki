@@ -1,6 +1,6 @@
 ## Introduction
 
-> :warning: :rotating_light: *ATTENTION* this is a huge amount of documentation, if you don't want to read it, then you can find an example configuration file that you can copy and modify [here](https://github.com/curlpipe/ox/blob/dev/config/.oxrc). If you find this example overwhelming, then you can find a more compact version [here](https://github.com/curlpipe/ox/blob/dev/config/minimal.lua), just make sure to name it `~/.oxrc` when you download it.
+> :warning: :rotating_light: *ATTENTION* this is a huge amount of documentation, if you don't want to read it, then you can find an example configuration file that you can copy and modify [here](https://github.com/curlpipe/ox/blob/master/config/.oxrc). If you find this example overwhelming, then you can find a more compact version [here](https://github.com/curlpipe/ox/blob/master/config/minimal.lua), just make sure to name it `~/.oxrc` when you download it.
 
 Ox uses [Lua](https://lua.org) as a configuration language.
 
