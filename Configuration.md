@@ -432,7 +432,13 @@ Let's say we had a language called `Psi`. We know a file is of type psi if:
 - Files with `// filetype:psi` on the first line are files written in the Psi language
 - Files named `.psiconf` are also a file written in psi, despite not having a `.psi` extension
 
-Currently, when we open psi files in Ox, Ox shows `Unknown`, doesn't have any syntax highlighting and shows a genric icon.
+Languages in Ox also have colours (so that language-specific icons in the file tree have colour). 
+
+Each language is one of the following colours: `red`, `orange`, `yellow`, `green`, `lightblue`, `darkblue`, `purple`, `pink`, `brown`, `grey`
+
+Let's say PSI uses `darkblue` as a colour.
+
+Currently, when we open psi files in Ox, Ox shows `Unknown`, doesn't have any syntax highlighting and shows a generic icon.
 
 This is not ideal, but luckily there is infrastructure to have Ox recognise files based on the criteria listed above.
 
@@ -449,10 +455,12 @@ file_types["Psi"] = {
     files = {".psiconf"},
     -- Files that begin with a line "// filetype:psi" are psi files (strings use regex, here, I allow for whitespace)
     modeline = {"\\s*//\\s*filetype:psi"},
+    -- PSI language uses a dark blue colour scheme
+    color = "darkblue",
 }
 ```
 
-now you will be able to open psi files, and Ox will show the correct icon, file type name and, if you were to have it defined, the correct syntax highlighting (see the `Syntax Highlighting Rules` section below on how to create custom syntax highlighting rules).
+now you will be able to open psi files, and Ox will show the correct icon in the correct colour, file type name and, if you were to have it defined, the correct syntax highlighting (see the `Syntax Highlighting Rules` section below on how to create custom syntax highlighting rules).
 
 ### Modifying existing file types
 
@@ -483,6 +491,65 @@ table.insert(file_types["Python"].extensions, "pyw")
 ```
 
 You can also do this if you want to add additional modeline magic or file names that will trigger a certain file type.
+
+## File Tree
+
+You are able to change how the file tree looks and how it behaves:
+
+### Appearance
+
+You can set the width of the file tree using `file_tree.width = [number]`. You should replace `[number]` with the number of characters you want the file tree to be when it opens. The default is `30`, which makes the file tree 30 characters wide.
+
+You can set the background / foreground of the file tree, and the background / foreground of the selection as such:
+
+```lua
+colors.file_tree_bg = {41, 41, 61}
+colors.file_tree_fg = {255, 255, 255}
+colors.file_tree_selection_fg = {255, 255, 255}
+colors.file_tree_selection_bg = {59, 59, 130}
+```
+
+Colours are in the format as defined in the `Format of Colours` section in this document, and listed above are the defaults in RGB form.
+
+By default, file trees do not have icons because not everyone has nerd fonts installed. Install nerd fonts if you want to make use of icons.
+
+There are two types of icons you can enable:
+
+- Generic (differentiates between files and folders)
+- Language specific (differentiates between file of various types and folders)
+
+To enable generic icons OR language specific icons, add the following to your config file: `file_tree.icons = true`
+
+Then, to enable language specific icons, you can further add `file_tree.language_icons = true`
+
+For language specific icons, each file type has it's own colour e.g. red for ruby, blue for python, yellow for javascript etc etc
+
+One thing you can easily set is what these colours are.
+
+Each language is one of the following colours: `red`, `orange`, `yellow`, `green`, `lightblue`, `darkblue`, `purple`, `pink`, `brown`, `grey`
+
+Each language has been assigned a colour by default in Ox based on the branding of each individual language, however, you can actually determine what shade of these colours to use. E.g. which shade of orange should all the orange languages use?
+
+```lua
+colors.file_tree_red = {240, 104, 89}
+colors.file_tree_orange = {240, 142, 89}
+colors.file_tree_yellow = {240, 237, 89}
+colors.file_tree_green = {89, 240, 169}
+colors.file_tree_lightblue = {89, 225, 240}
+colors.file_tree_darkblue = {89, 149, 240}
+colors.file_tree_purple = {139, 89, 240}
+colors.file_tree_pink = {215, 89, 240}
+colors.file_tree_brown = {158, 94, 94}
+colors.file_tree_grey = {150, 144, 201}
+```
+
+Colours are exactly as defined in the `Format of Colours` section in this wiki. Listed above are the default options in RGB form.
+
+### Behaviour
+
+Next up is the behaviour of the file tree, there is one key behaviour you can change:
+
+When you open the file tree, you can choose to move your focus into the file tree (so you can control it with the keyboard) but you might just want to open it, but not explicitly interact with it. If this is the case, you can add the following to your config file `file_tree.move_focus_to_file = false`.
 
 ## Syntax Highlighting Configuration
 
