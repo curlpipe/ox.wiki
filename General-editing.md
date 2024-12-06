@@ -50,6 +50,7 @@ You can type straight into the document and use the backspace, return, tab and d
 | `Shift + Home / End`  | Select to the start / end of the current line.  |
 | `Ctrl + Shift + Left / Right`  | Select by word.  |
 | `Shift + PageUp / PageDown`  | Select by page.  |
+| `Ctrl + Space`  | Toggle the file tree open or closed.  |
 
 Feel free to play around with these command shortcuts to get familiar with them.
 
@@ -196,6 +197,8 @@ If you are currently editing a file, but you want to start editing a different f
 - `split focus left` - Move the cursor to the split to the left of the currently focused one
 - `split focus right` - Move the cursor to the split to the right of the currently focused one
 
+You can also use <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Up / Down / Left / Right</kbd> to quickly move between splits
+
 ### Closing Splits
 
 If you have decided you want to close a split, then you may navigate to the split (by changing the focus using the commands above)
@@ -211,3 +214,34 @@ Let's say that you had two files (`file1.txt` and `file2.txt`) you wanted to be 
 4. By default, your cursor will now be editing the `file2.txt` we've just opened, to focus back to the first file, you may type `split focus left` to move back to the left hand file (`file1.txt`).
 5. I've now finished with `file1.txt`, so I can press <kbd>Ctrl</kbd> + <kbd>Q</kbd> to close it, leaving just `file2.txt` open
 6. I've now also finished with `file2.txt` so I can again press <kbd>Ctrl</kbd> + <kbd>Q</kbd> to close it, and as no more files are open in Ox, it will exit.
+
+## File Tree
+
+If you want to be able to perform file operations whilst inside the editor, then you will want to make use of the file tree.
+
+Here's how to use it:
+
+You can open and close it using <kbd>Ctrl</kbd> + <kbd>Space</kbd>, try this key binding a few times and notice how the file tree opens and closes.
+
+When you open the file tree, by default, your focus (cursor) will move out of the document you were editing and into the file tree, at which point, you can use the following key bindings:
+
+|Key|Action|
+|---|---|
+|`Up`|Move the selection up|
+|`Down`|Move the selection down|
+|`Enter`|If you have a directory selected, expand that directory, if you have a file selected, open that file in the editor|
+|`Ctrl + Up`|Move selection to the top of the file tree|
+|`Ctrl + Down`|Move selection to the bottom of the file tree|
+|`Ctrl + Enter`|If you are selecting a directory, this will move the file tree into that directory|
+|`n`|**N**ew file|
+|`d`|**D**elete the selected file|
+|`m`|**M**ove (or rename) the selected file or folder|
+|`c`|**C**opy the selected file|
+
+You can also use the mouse feature to click on certain files to open them, or expand directories, but keep in mind clicking in the file tree will NOT move your focus, so you will still have a cursor in your file.
+
+You can navigate out of the file tree by clicking out of it, or you can navigate out of it to the right, just as you would with file splits (i.e. using `Ctrl + Alt + Right`, or the command `split focus right`)
+
+You can navigate back into the file tree by using the command `split focus left` to enter it or using the key binding `Ctrl + Alt + Left`.
+
+See the `Configuration` page in this wiki if you desire to see how to change the icons / colours / behaviour of the file tree.
