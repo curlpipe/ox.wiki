@@ -10,7 +10,7 @@ Ox has the following features planned (in no particular order):
     - [x] Multi Cursors
     - [x] Macros
 - [x] File Splits
-- [ ] File Tree
+- [x] File Tree
 - [ ] Terminal within the editor
 - [ ] LSP
     - [ ] Code Formatting
