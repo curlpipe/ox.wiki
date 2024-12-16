@@ -421,6 +421,19 @@ greeting message are available here too.
 
 Just like status line and greeting message, you can also have plug-ins output to the greeting message.
 
+### In-Editor Terminals
+
+You can select the shell that you would like to use in the in-terminal editor using one of the following options:
+
+```lua
+terminal.shell = "bash" -- Bash
+terminal.shell = "zsh"  -- Zsh
+terminal.shell = "fish" -- Fish
+terminal.shell = "dash" -- Dash shell (same as `sh` on most unix systems)
+```
+
+These are currently the only shells that are supported. If you would like to see more, please open an issue.
+
 ## File Types
 
 ### Adding support for languages and file formats

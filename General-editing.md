@@ -245,3 +245,13 @@ You can navigate out of the file tree by clicking out of it, or you can navigate
 You can navigate back into the file tree by using the command `split focus left` to enter it or using the key binding `Ctrl + Alt + Left`.
 
 See the `Configuration` page in this wiki if you desire to see how to change the icons / colours / behaviour of the file tree.
+
+## Terminal
+
+You can access in-editor terminals. These can be used to test code that you're writing or just run various commands in your workspace.
+
+You can open terminals with the same command you use to open splits:
+
+`split [left/right/up/down] [terminal/term]`
+
+Start your command with `split` and then choose a direction to open the terminal (`left`, `right`, `up`, `down`), and then you can tell ox that you wish to open an editor by adding `terminal` or `term` at the end (there is no difference between the two, one is just a shorthand).
