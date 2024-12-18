@@ -11,12 +11,9 @@ Ox has the following features planned (in no particular order):
     - [x] Macros
 - [x] File Splits
 - [x] File Tree
-- [ ] Terminal within the editor
+- [x] Terminal within the editor
+- [ ] AI Features
 - [ ] LSP
     - [ ] Code Formatting
     - [ ] Warnings & Errors
     - [ ] Autocomplete
-- [ ] AI Features
-    - [ ] Write code based on comments written in the file
-    - [ ] Asking questions about a document or codebase
-    - [ ] Asking questions about inspiration or ideas for the codebase
