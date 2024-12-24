@@ -12,7 +12,7 @@ Ox has the following features planned (in no particular order):
 - [x] File Splits
 - [x] File Tree
 - [x] Terminal within the editor
-- [ ] AI Features
+- [x] AI Features
 - [ ] LSP
     - [ ] Code Formatting
     - [ ] Warnings & Errors
