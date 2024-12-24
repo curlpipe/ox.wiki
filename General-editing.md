@@ -51,6 +51,7 @@ You can type straight into the document and use the backspace, return, tab and d
 | `Ctrl + Shift + Left / Right`  | Select by word.  |
 | `Shift + PageUp / PageDown`  | Select by page.  |
 | `Ctrl + Space`  | Toggle the file tree open or closed.  |
+| `Ctrl + F5`  | Attempts to compile and run the program you're editing, showing output in a terminal.  |
 
 Feel free to play around with these command shortcuts to get familiar with them.
 
@@ -255,3 +256,40 @@ You can open terminals with the same command you use to open splits:
 `split [left/right/up/down] [terminal/term]`
 
 Start your command with `split` and then choose a direction to open the terminal (`left`, `right`, `up`, `down`), and then you can tell ox that you wish to open an editor by adding `terminal` or `term` at the end (there is no difference between the two, one is just a shorthand).
+
+## Runner
+
+This is a feature that allows you to run your code
+
+By default, you can use the <kbd>Ctrl</kbd> + <kbd>F5</kbd> to toggle it. It will try to compile and run your file or project based on the file type.
+
+Whilst compiling and running, you'll be able to see the output on the right hand side.
+
+By default, only a few languages are supported at the moment out of the box: `Python`, `Ruby` and `Rust`. If you wish to have more, please open an issue.
+
+You can also add your own custom ones using the following in your configuration file:
+
+```lua
+runner["filetype name"] = {
+    compile = "command to run", --  nil if there is no command to compile e.g. it's an interpreted language
+    run = "command to run", -- nil if there is no command to run e.g. it's some form of markup language
+}
+```
+
+Filetype names are the same as the ones over in [this part of the wiki](https://github.com/curlpipe/ox/wiki/Configuration#modifying-existing-file-types).
+
+Commands can use `{file_path}`, which will be interpolated with the absolute path of the file the user is currently looking at.
+
+Here are a few examples:
+
+```lua
+runner["Python"] = {
+    compile = nil, -- nil because python isn't a compiled language
+    run = "python -i {file_path}", -- run the current file interactively using python
+}
+
+runner["Rust"] = {
+    compile = "cargo build", -- compile the entire project
+    run = "cargo run", -- run the entire project
+}
+```

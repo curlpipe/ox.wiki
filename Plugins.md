@@ -23,6 +23,7 @@ The below sub-sections outline the available plug-ins and how to enable them and
 - [Emmet](#emmet)
 - [Live HTML](#live-html)
 - [Git](#git)
+- [AI](#ai)
 
 ## Pairs
 
@@ -292,6 +293,77 @@ As for the commands that you can use:
 - `git pull` - Pull commits from upstream
 - `git checkout [branch name]` - Switch to a different branch
 
+## AI
+
+A plug-in that will provide code and advice from right within your code.
+
+Install: It is highly recommended that you use the configuration assistant to walk you through the process, but you can do this manually by running `plugin install ai` and then adding the following to your config file: `ai = { model = "gemini", key = "..." }`, to generate a key, please see https://aistudio.google.com/app/apikey
+
+Uninstall: `plugin uninstall ai`
+
+### Usage
+
+You can specify what you want the AI to do using comments within your file:
+
+```python
+print("random code")
+
+# This is where you should write your ai query
+# Comments should have a blank line above them (to differentate them from the rest of the code)
+# You can chain comments together across multiple lines (like we're doing here)
+# Place your cursor below or on the last line of the comment to get started
+|
+```
+
+for example:
+
+```python
+def double(x):
+    return x * 2
+
+# Use the function above to take a list of numbers from 0-20 and double each of them
+# Print the result when you've finished, saving it in a variable called "nums"
+| # <- cursor goes here
+```
+
+With the cursor and comment in the correct position, let's query the AI:
+
+- It can be accessed by default using the <kbd>Alt</kbd> + <kbd>Space</kbd> keyboard shortcut
+- Once accessed, it will ask you for either `code` or `advice`
+
+*Code* - the AI will try to generate code based on your query and insert it into the document e.g. 
+
+- "write code to play a sound from a file called `song.mp3`"
+- "a simple tic-tac-toe game"
+- "write code to square a number"
+
+*Advice* - the AI will look at your question and try to answer it (inserting a comment in your file with it's answer) e.g. 
+
+- "how can I make this code more efficient?"
+- "what does the function `insert` do?"
+- "what library can I use to play music?"
+
+You should type either `code` or `advice` at this prompt, depending on what you'd like to receive from the AI
+
+It will take into account context within the file (so it will know of other functions in the file).
+
+Using the earlier example, if we select `code`, then it will produce the following:
+
+```python
+def double(x):
+    return x * 2
+
+# Use the function above to take a list of numbers from 0-20 and double each of them
+# Print the result when you've finished, saving it in a variable called "nums"
+
+nums = [double(x) for x in range(21)]
+print(nums)
+```
+
+Without even needing to lift a finger, we've generated code!
+
+You can use this however many times you'd like within your file.
+
 ## Discord RPC
 
 ![image](https://github.com/user-attachments/assets/313bedb8-7a3a-45e9-a962-b5a4d7f9fc38)
@@ -418,6 +490,7 @@ For managing the state of documents in the editor and on the disk
 |  `editor:set_read_only` | This command will set the file's read only status  | `editor:set_read_only(true)` which will make the file that is currently open read only |
 |  `editor:set_file_type` | This command will set the file type of the file that is currently open  | `editor:set_file_type("Python")` which will set the file type of the file currently open to a python file, and enable language-specific features such as syntax highlighting. Note the argument is the file type name in version 0.6.6 and up, and the file extension (e.g. `py`) in lower versions |
 |  `editor:copy` | This command will copy the currently selected text  | `editor:copy()` which will copy the currently selected text |
+|  `editor:run_file` | This command will try to compile and run the file / project you're currently editing. | `editor:run_file()` which will compile and run the current file / project |
 |  `editor.cursor` | This command will return the current cursor position of the document  | `editor.cursor.x` which will return the x coordinate of the cursor (the character) and `editor.cursor.y` which will return the y position of the cursor (line number) |
 |  `editor.selection` | This command will return the current position of where the selection starts or ends within the document  | `editor.selection.y` which will return the line that the selection currently ends / starts on |
 |  `editor.file_name` | This command will return the name of the file currently open  | `editor.file_name` which will return the name of the file that is currently being looked at |
