@@ -17,3 +17,16 @@ Ox has the following features planned (in no particular order):
     - [ ] Code Formatting
     - [ ] Warnings & Errors
     - [ ] Autocomplete
+- [ ] Ox UI plugin API
+- [ ] AI
+    - [ ] Chat window
+    - [ ] Integration with popular AI tools
+    - [ ] Side by side diff display
+- [ ] Ox Doctor - Diagnosing errors
+- [ ] Prompt 2.0
+     - [ ] Multiple errors simultaneously
+     - [ ] Pop up command palette
+- [ ] Projects & Sessions
+     - [ ] Search entire projects
+     - [ ] Session save & restore (add to welcome message?)
+- [ ] Website with theme and plugin store
